@@ -803,9 +803,29 @@ committed with Enter, longest task. One run per shape.
 | 499 x 40 | 19,960 | 1,317 ms | 1,479 ms | 132 ms |
 | 499 x 100 | 49,900 | 2,636 ms | 3,476 ms | 278 ms |
 
+Re-run on 2026-11-28 on machine A (the owner's Mac, arm64), with the same
+method (`.scratch/545/measure.mjs`), Mac load under 30. The 499 x 40 and larger
+shapes are not measured: the limit refuses them with the notice "20000 cells,
+over the 10000 limit. Reduce the table and try again. Your table is unchanged.",
+and no «Use as header row» button follows a refused paste. Their cost is
+estimated from the linear fit, about 37 us of paste task per cell on machine A
+(62 us on the cloud container): about 750 ms at 20,000 cells and 1.9 s at 49,900.
+Measuring them needs a throwaway build with `TABLE_LIMITS.cells` raised.
+
+| shape | cells | paste longest task | paste wall | reload median | edit longest task |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 200 x 25 | 5,000 | 218 ms | 607 ms | 313 ms | 0 ms |
+| 499 x 20 | 9,980 | 372 ms | 918 ms | 482 ms | 0 ms |
+| 499 x 40 | 19,960 | refused by the limit | | | |
+| 499 x 100 | 49,900 | refused by the limit | | | |
+
+The e2e specs `import.spec.ts` pin the limit's edge (a paste of exactly 10,000
+cells imports, one of 10,100 is refused with the notice); no timing is asserted,
+as a wall-clock check is flaky in CI. Raising the limit again is #601.
+
 | suspicion | measured | verdict |
 | --- | --- | --- |
-| A table the 50,000-cell limit accepts freezes the tab | The cost is linear in cells, about 50 us of paste task per cell here; 49,900 cells hold the tab for 2.6 s on paste and 3.5 s on reload | **Confirmed, and fixed in #545.** The owner lowered `TABLE_LIMITS.cells` to 10,000, where the paste's longest task stays under about 1 s on both containers. Import, paste, a draft's parse, insertion, duplication, transpose and agent batches read that one constant (#418). The limit judges input only: a stored table above it still opens whole. |
+| A table the 50,000-cell limit accepts freezes the tab | The cost is linear in cells, about 50 us of paste task per cell here; 49,900 cells hold the tab for 2.6 s on paste and 3.5 s on reload | **Confirmed, and fixed in #545.** The owner lowered `TABLE_LIMITS.cells` to 10,000, where the paste's longest task is 372 ms on machine A and 622 ms on the cloud container. Import, paste, a draft's parse, insertion, duplication, transpose and agent batches read that one constant (#418). The limit judges input only: a stored table above it still opens whole. |
 
 ### Adding an entry
 

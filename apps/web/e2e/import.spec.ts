@@ -1,4 +1,5 @@
 import { copy } from "@/copy/copy";
+import { TABLE_LIMITS } from "@/core/table-limits";
 import { IMPORT_LIMITS } from "@/import/prepare";
 import { getView } from "@/views/registry";
 import type { ViewId } from "@/views/types";
@@ -150,6 +151,44 @@ test("an oversized paste is rejected without changing the table", async ({
 
 	await expect(tabelo.cell(1, 1)).toHaveText("keep me");
 	await expect(tabelo.notice("error")).toBeVisible();
+});
+
+// The cell limit's edge (#545). An undecided header counts as data, so a
+// paste of rows x columns lines is judged as exactly that many cells.
+function tabSeparated(rows: number, columns: number): string {
+	return Array.from({ length: rows }, (_, row) =>
+		Array.from({ length: columns }, (_, column) => `r${row}c${column}`).join(
+			"\t",
+		),
+	).join("\n");
+}
+
+test("a paste of exactly the cell limit is imported", async ({ tabelo }) => {
+	const columns = 100;
+	const rows = TABLE_LIMITS.cells / columns;
+	await tabelo.paste(tabSeparated(rows, columns), undefined, false);
+
+	await expect(tabelo.cell(rows, columns)).toHaveText(
+		`r${rows - 1}c${columns - 1}`,
+	);
+	await expect(tabelo.notice("error")).toHaveCount(0);
+});
+
+test("a paste one row over the cell limit is refused with its message", async ({
+	tabelo,
+}) => {
+	const columns = 100;
+	const rows = TABLE_LIMITS.cells / columns + 1;
+	await tabelo.editCell(1, 1, "keep me");
+	await tabelo.paste(tabSeparated(rows, columns), undefined, null);
+
+	await expect(tabelo.notice("error")).toContainText(
+		`${rows * columns} cells, over the ${TABLE_LIMITS.cells} limit.`,
+	);
+	await expect(tabelo.notice("error")).toContainText(
+		copy.notices.importUnchanged,
+	);
+	await expect(tabelo.cell(1, 1)).toHaveText("keep me");
 });
 
 test("an oversized named file uses the same rejection policy", async ({

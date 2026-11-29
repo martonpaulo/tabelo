@@ -312,7 +312,8 @@ nothing else from the table. Only `https:` images load at all:
 ## Limitations
 
 - **Built for tables up to a few hundred rows.** There is no virtualization, on
-  purpose. Paste 50,000 rows and it will warn you rather than pretend.
+  purpose. A table over 500 rows, 200 columns or 10,000 cells is refused with a
+  message, and your table stays as it was, rather than freezing the tab.
 - **Tabelo never guesses types.** It never coerces a number, never reformats a
   date, never strips a leading zero. What you typed is what is stored.
 - **A line break inside a Markdown cell is written `&#10;`.** That is the price
