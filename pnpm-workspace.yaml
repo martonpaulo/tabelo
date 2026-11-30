@@ -6,11 +6,11 @@ allowBuilds:
 catalog:
   zod: ^4.6.7
   typescript: ^6
-  "@types/node": ^24.19.2
-  "@tabler/icons-react": ^3.51.0
+  "@types/node": ^24.19.4
+  "@tabler/icons-react": ^3.53.0
   react: ^19.3.1
   react-dom: ^19.3.1
-  "@types/react": ^19.3.0
+  "@types/react": ^19.3.3
   "@types/react-dom": ^19.3.0
   tailwindcss: ^4.3.5
 

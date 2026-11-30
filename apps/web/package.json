@@ -20,14 +20,14 @@
 		"social-card": "playwright screenshot --viewport-size=1200,630 \"file://$PWD/../../design/social-card/social-card.html\" \"${TMPDIR:-/tmp}/tabelo-card.png\" && magick \"${TMPDIR:-/tmp}/tabelo-card.png\" -strip -quality 92 -sampling-factor 4:4:4 -interlace Plane public/social-card.jpg"
 	},
 	"dependencies": {
-		"@codemirror/commands": "^6.11.1",
+		"@codemirror/commands": "^6.11.2",
 		"@codemirror/lang-json": "^6.0.2",
 		"@codemirror/lang-markdown": "^6.5.2",
 		"@codemirror/language": "^6.13.1",
 		"@codemirror/legacy-modes": "^6.5.5",
-		"@codemirror/search": "^6.7.2",
+		"@codemirror/search": "^6.7.3",
 		"@codemirror/state": "^6.7.6",
-		"@codemirror/view": "^6.43.15",
+		"@codemirror/view": "^6.44.2",
 		"@fontsource-variable/figtree": "^5.3.0",
 		"@lezer/highlight": "^1.2.5",
 		"@tabelo/ui": "workspace:*",
