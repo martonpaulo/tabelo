@@ -24,7 +24,7 @@ test("a local connection requires the allowed origin and a one-use pairing code"
 		const [error] = await once(denied, "error");
 		assert.match(String(error), /403/);
 		const peer = new WebSocket(`ws://127.0.0.1:${port}/agent`, {
-			origin: "https://tabelo.martonpaulo.com",
+			origin: "https://table.martonpaulo.com",
 		});
 		await once(peer, "open");
 		peer.send(
@@ -46,7 +46,7 @@ test("a local connection requires the allowed origin and a one-use pairing code"
 	}
 });
 
-const origin = "https://tabelo.martonpaulo.com";
+const origin = "https://table.martonpaulo.com";
 
 async function pair(bridge: LocalBridge) {
 	const pairing = await bridge.connect();

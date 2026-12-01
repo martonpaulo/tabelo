@@ -158,7 +158,7 @@ baseline, and neither should be given an invented one.
   writes a new file, and `Mod+S` opens the download chooser. Tabelo never
   writes back to a file on the user's disk, so no permission, stale file or
   silent overwrite can reach data the user keeps outside the browser.
-- Published to GitHub Pages at `https://tabelo.martonpaulo.com/`, built from
+- Published to GitHub Pages at `https://table.martonpaulo.com/`, built from
   `apps/web` by CI. The application is its own landing page.
 - The product stores no secrets and holds no user account state.
 - Roughly 200 rows is the working scale, not a limit to engineer past.

@@ -62,7 +62,7 @@ export class LocalBridge {
 		} = {},
 	) {
 		this.origins = new Set(
-			options.origins ?? ["https://tabelo.martonpaulo.com"],
+			options.origins ?? ["https://table.martonpaulo.com"],
 		);
 		this.now = options.now ?? Date.now;
 		this.requestMs = options.requestMs ?? AGENT_LIMITS.requestMs;

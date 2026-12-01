@@ -12,7 +12,7 @@ import {
 } from "./src/product-metadata";
 import { devServerPort, previewServerPort } from "./worktree-ports";
 
-// GitHub Pages serves this project from the root of tabelo.martonpaulo.com.
+// GitHub Pages serves this project from the root of table.martonpaulo.com.
 // The deploy workflow still sets BASE_PATH (and SITE_ORIGIN) explicitly so a
 // build for another location stays a one-variable change; local dev and
 // preview stay at the root.

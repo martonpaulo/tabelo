@@ -10,7 +10,7 @@ describe("createProductMetadata", () => {
 	it("emits sharing metadata and the deployment URL for a root build with an origin", () => {
 		const metadata = createProductMetadata({
 			basePath: "/",
-			siteOrigin: "https://tabelo.martonpaulo.com",
+			siteOrigin: "https://table.martonpaulo.com",
 		});
 
 		expect(metadata).toMatch(/<meta property="og:title" content="[^"]+" \/>/);
@@ -20,40 +20,40 @@ describe("createProductMetadata", () => {
 		expect(metadata).toMatch(/<meta property="og:type" content="[^"]+" \/>/);
 		expect(metadata).toMatch(/<meta name="twitter:card" content="[^"]+" \/>/);
 		expect(metadata).toContain(
-			'<meta property="og:url" content="https://tabelo.martonpaulo.com/" />',
+			'<meta property="og:url" content="https://table.martonpaulo.com/" />',
 		);
 		expect(metadata).toContain(
-			'<meta property="og:image" content="https://tabelo.martonpaulo.com/social-card.jpg" />',
+			'<meta property="og:image" content="https://table.martonpaulo.com/social-card.jpg" />',
 		);
 		expect(metadata).toContain(
-			'<meta name="twitter:image" content="https://tabelo.martonpaulo.com/social-card.jpg" />',
+			'<meta name="twitter:image" content="https://table.martonpaulo.com/social-card.jpg" />',
 		);
 		expect(metadata).toContain(
 			'<meta property="og:site_name" content="Tabelo" />',
 		);
 		expect(metadata).toContain(
-			'<link rel="canonical" href="https://tabelo.martonpaulo.com/" />',
+			'<link rel="canonical" href="https://table.martonpaulo.com/" />',
 		);
 	});
 
 	it("resolves the deployment URL against a subpath base", () => {
 		const metadata = createProductMetadata({
 			basePath: "/preview/",
-			siteOrigin: "https://tabelo.martonpaulo.com",
+			siteOrigin: "https://table.martonpaulo.com",
 		});
 
 		expect(metadata).toContain(
-			'<link rel="canonical" href="https://tabelo.martonpaulo.com/preview/" />',
+			'<link rel="canonical" href="https://table.martonpaulo.com/preview/" />',
 		);
 		expect(metadata).toContain(
-			'<meta property="og:image" content="https://tabelo.martonpaulo.com/preview/social-card.jpg" />',
+			'<meta property="og:image" content="https://table.martonpaulo.com/preview/social-card.jpg" />',
 		);
 	});
 
 	it("describes the product as a free application for search engines", () => {
 		const metadata = createProductMetadata({
 			basePath: "/",
-			siteOrigin: "https://tabelo.martonpaulo.com",
+			siteOrigin: "https://table.martonpaulo.com",
 		});
 
 		const jsonLd = metadata.match(
@@ -62,15 +62,15 @@ describe("createProductMetadata", () => {
 		expect(jsonLd).not.toBeNull();
 		const node = JSON.parse((jsonLd as RegExpMatchArray)[1] as string);
 		expect(node["@type"]).toBe("SoftwareApplication");
-		expect(node.url).toBe("https://tabelo.martonpaulo.com/");
-		expect(node.image).toBe("https://tabelo.martonpaulo.com/social-card.jpg");
+		expect(node.url).toBe("https://table.martonpaulo.com/");
+		expect(node.image).toBe("https://table.martonpaulo.com/social-card.jpg");
 		expect(node.offers.price).toBe("0");
 	});
 
 	it("names the site for search results with a WebSite node", () => {
 		const metadata = createProductMetadata({
 			basePath: "/",
-			siteOrigin: "https://tabelo.martonpaulo.com",
+			siteOrigin: "https://table.martonpaulo.com",
 		});
 
 		const nodes = [
@@ -83,7 +83,7 @@ describe("createProductMetadata", () => {
 			"@context": "https://schema.org",
 			"@type": "WebSite",
 			name: "Tabelo",
-			url: "https://tabelo.martonpaulo.com/",
+			url: "https://table.martonpaulo.com/",
 		});
 	});
 
@@ -94,7 +94,7 @@ describe("createProductMetadata", () => {
 		expect(metadata).not.toContain("ld+json");
 		expect(metadata).not.toContain("og:image");
 		expect(metadata).not.toContain('rel="canonical"');
-		expect(metadata).not.toContain("tabelo.martonpaulo.com");
+		expect(metadata).not.toContain("table.martonpaulo.com");
 	});
 
 	it("stamps the built commit only when the build names one", () => {
@@ -115,7 +115,7 @@ describe("createNotFoundPage", () => {
   <head>
     ${createProductMetadata({
 			basePath: "/",
-			siteOrigin: "https://tabelo.martonpaulo.com",
+			siteOrigin: "https://table.martonpaulo.com",
 		})}
   </head>
   <body></body>

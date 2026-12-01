@@ -120,7 +120,7 @@ jobs:
         env:
           # Pages serves this project from the root of its own subdomain.
           BASE_PATH: /
-          SITE_ORIGIN: https://tabelo.martonpaulo.com
+          SITE_ORIGIN: https://table.martonpaulo.com
           # Stamped into the page, so the deploy job can read the live site back.
           BUILD_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
         # The build also writes 404.html, the noindex copy of the page that

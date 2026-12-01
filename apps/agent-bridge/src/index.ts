@@ -10,7 +10,7 @@ import {
 } from "@tabelo/agent-protocol";
 import { LocalBridge } from "./bridge.ts";
 
-const origins = ["https://tabelo.martonpaulo.com"];
+const origins = ["https://table.martonpaulo.com"];
 for (let index = 2; index < process.argv.length; index += 2) {
 	const option = process.argv[index];
 	const origin = process.argv[index + 1];

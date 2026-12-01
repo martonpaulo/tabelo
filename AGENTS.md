@@ -26,7 +26,7 @@ describes the migration and its downstream effects.
   `@tabelo/agent-protocol` (#405). All workspace packages are private and are
   never published to a registry
 - Landing page: the application itself, at
-  `https://tabelo.martonpaulo.com/`, built from `apps/web` and published to
+  `https://table.martonpaulo.com/`, built from `apps/web` and published to
   GitHub Pages by CI on its own subdomain (`apps/web/public/CNAME`). There is
   no separate marketing site. `/` is the canonical production path, in local
   development as well; any deeper application path redirects to it

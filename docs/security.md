@@ -27,7 +27,7 @@ database or server of Tabelo's own.
 | 12 | Validate the session on the server | Partly: the local helper | Met | `apps/agent-bridge/src/bridge.ts` refuses a request whose `Host` is not its loopback address or whose `Origin` is not allowed | None |
 | 13 | `HttpOnly`, `Secure` and `SameSite` cookies | No: no cookies | Not applicable | none set | None |
 | 14 | Hashed passwords and limited sign-in attempts | No: no passwords | Not applicable | none stored | None |
-| 15 | HTTPS everywhere | Yes: web app | Not checked | the item command could not reach `tabelo.martonpaulo.com` from the cloud session (proxy 403); GitHub Pages enforces HTTPS for the custom domain when enabled | Run the item 15 command from an open network |
+| 15 | HTTPS everywhere | Yes: web app | Not checked | the item command could not reach `table.martonpaulo.com` from the cloud session (proxy 403); GitHub Pages enforces HTTPS for the custom domain when enabled | Run the item 15 command from an open network |
 | 16 | Security headers | Yes: web app | Not checked | as item 15; GitHub Pages cannot set custom headers, so a CSP would be a `<meta>` tag, and `apps/web/index.html` has none | Decide on a `<meta http-equiv="Content-Security-Policy">` |
 | 17 | Rate limits on AI routes and sensitive endpoints | No: no API | Not applicable | the helper accepts one paired tab on loopback | None |
 | 18 | Bot protection on public forms | No: no public form | Not applicable | none | None |
