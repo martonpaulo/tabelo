@@ -27,6 +27,7 @@ import {
 	IconArrowForwardUp,
 	IconArrowsExchange,
 	IconBrandGithub,
+	IconBug,
 	IconCheck,
 	IconClipboardCopy,
 	IconCopy,
@@ -66,6 +67,7 @@ import {
 	subscribeHistory,
 } from "@/history/coordinator";
 import type { PwaUpdate } from "@/pwa/use-pwa-update";
+import { reportBugUrl } from "@/report-bug";
 import { transposeLimitError, useTabeloStore } from "@/state/store";
 import { TransposeTypeChangeDialog } from "@/ui/grid/cell-type-change-dialog";
 import { ControlTooltip } from "@/ui/primitives/control-tooltip";
@@ -343,6 +345,20 @@ export function AppMenu({
 				<p className="text-muted-foreground min-w-0 flex-1 truncate text-xs">
 					{copy.menuFooter}
 				</p>
+				{/* The prefilled bug form beside the source link (#606). */}
+				<DropdownMenuItem
+					aria-label={copy.actions.reportBug}
+					className="px-2"
+					render={
+						<a
+							href={reportBugUrl(navigator.userAgent)}
+							target="_blank"
+							rel="noreferrer"
+						/>
+					}
+				>
+					<IconBug aria-hidden className="text-muted-foreground" />
+				</DropdownMenuItem>
 				<DropdownMenuItem
 					aria-label={copy.actions.github}
 					className="px-2"

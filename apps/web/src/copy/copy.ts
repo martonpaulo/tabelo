@@ -956,6 +956,8 @@ export const copy = {
 		openAppMenu: "Tabelo menu",
 		openAppMenuWithUpdate: "Tabelo menu, update available",
 		github: product.sourceLabel,
+		// Opens the prefilled bug form on GitHub (#606).
+		reportBug: "Report a bug",
 		dismiss: "Dismiss",
 		undo: "Undo",
 		redo: "Redo",

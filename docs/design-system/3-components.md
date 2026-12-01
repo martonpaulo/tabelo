@@ -241,7 +241,8 @@ undo and redo pair follows as an untitled group, because the table it walks
 was just read above it. `Workspace` holds `Add view` and `Change layout`, with
 `Settings` and the agent connection below them under a separator. The menu has
 no brand row: the trigger is the product's own mark. Its footer is one line,
-the product and its copyright in muted text beside the link to its source.
+the product and its copyright in muted text beside two icon links: the prefilled
+bug form (`Report a bug`, #606) and the source.
 
 A table's options list `Open table` (except on the open one), `Rename table`,
 `Duplicate table`, the whole-table commands `Transpose table` and `Remove blanks`

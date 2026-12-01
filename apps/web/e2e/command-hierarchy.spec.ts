@@ -27,6 +27,10 @@ test("document actions live in one compact floating menu", async ({
 	await expect(
 		menu.getByRole("menuitem", { name: copy.actions.github }),
 	).toBeVisible();
+	// The prefilled bug form beside it (#606).
+	await expect(
+		menu.getByRole("menuitem", { name: copy.actions.reportBug }),
+	).toHaveAttribute("href", /\/issues\/new\?template=bug_report\.yml&/);
 	await page.keyboard.press("Escape");
 	const tableMenu = await tabelo.openTableOptions();
 	for (const label of [

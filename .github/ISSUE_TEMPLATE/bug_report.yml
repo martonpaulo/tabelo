@@ -54,13 +54,22 @@ body:
     validations:
       required: true
 
+  # `version` and `system` are the shared field ids of every public repository's bug form, which
+  # the app's «Report a bug» link fills by id (martonpaulo/workbench#2406, #606).
   - type: input
-    id: browser
+    id: system
     attributes:
       label: Browser and version
-      placeholder: Firefox 141 on macOS 26
+      description: Filled in when you open this form from Tabelo's menu.
+      placeholder: Chrome 141 on macOS 26
     validations:
       required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Leave it empty. Tabelo has no version number; the site is always the current one.
 
   - type: dropdown
     id: private-window
