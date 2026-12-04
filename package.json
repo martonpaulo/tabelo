@@ -30,8 +30,8 @@
 		"@tabelo/config": "workspace:*",
 		"@types/node": "catalog:",
 		"husky": "^9.1.7",
-		"knip": "^6.48.0",
-		"lint-staged": "^17.6.2",
+		"knip": "^6.50.0",
+		"lint-staged": "^17.6.3",
 		"typescript": "catalog:"
 	},
 	"lint-staged": {
