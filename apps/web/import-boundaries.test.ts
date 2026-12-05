@@ -64,7 +64,14 @@ beforeAll(() => {
 	}
 	const result = spawnSync(
 		biome,
-		["lint", "--reporter=json", "--max-diagnostics=none", "."],
+		// The probe folder is no Git checkout, so the root config's VCS integration stays off here.
+		[
+			"lint",
+			"--vcs-enabled=false",
+			"--reporter=json",
+			"--max-diagnostics=none",
+			".",
+		],
 		{ cwd: root, encoding: "utf8" },
 	);
 	const report = JSON.parse(result.stdout) as {
