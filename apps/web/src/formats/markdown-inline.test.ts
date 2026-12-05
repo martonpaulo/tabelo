@@ -192,6 +192,7 @@ describe("Markdown link candidates that never complete (#417)", () => {
 		const parsed = parseMarkdownCell(raw);
 		const elapsed = performance.now() - started;
 		expect(parsed).toBe(raw);
+		// timing-independent: a linear scan takes milliseconds, so the 2 s budget fails only on the super-linear backtracking it guards against, never on a loaded machine.
 		expect(elapsed).toBeLessThan(SCAN_BUDGET_MS);
 		expectRoundTrip(parsed);
 	});

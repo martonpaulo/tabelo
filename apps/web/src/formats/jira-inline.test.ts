@@ -194,6 +194,7 @@ describe("Jira link candidates that never complete (#417)", () => {
 		const parsed = parseJiraCell(raw);
 		const elapsed = performance.now() - started;
 		expect(parsed).toBe(raw.replaceAll("\\[", "["));
+		// timing-independent: a linear scan takes milliseconds, so the 2 s budget fails only on the super-linear backtracking it guards against, never on a loaded machine.
 		expect(elapsed).toBeLessThan(SCAN_BUDGET_MS);
 		expectRoundTrip(parsed);
 	});
@@ -209,6 +210,7 @@ describe("Jira link candidates that never complete (#417)", () => {
 		const [column] = parsed.document.columns;
 		if (!row || !column) throw new Error("missing cell");
 		expect(readCell(row, column.id)).toBe(raw.replaceAll("\\[", "["));
+		// timing-independent: a linear scan takes milliseconds, so the 2 s budget fails only on the super-linear backtracking it guards against, never on a loaded machine.
 		expect(elapsed).toBeLessThan(SCAN_BUDGET_MS);
 	});
 

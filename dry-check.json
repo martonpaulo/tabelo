@@ -8,7 +8,8 @@
 			"**/*.bench.ts",
 			"scripts/dry_check.py",
 			"scripts/text_check.py",
-			"scripts/sleep_guard.py"
+			"scripts/sleep_guard.py",
+			"scripts/skd/**"
 		],
 		"counts": {
 			"apps/agent-bridge/src/bridge.ts": {
@@ -163,7 +164,8 @@
 			"**/*.bench.ts",
 			"scripts/dry_check.py",
 			"scripts/text_check.py",
-			"scripts/sleep_guard.py"
+			"scripts/sleep_guard.py",
+			"scripts/skd/**"
 		],
 		"counts": {
 			"apps/agent-bridge": 1,

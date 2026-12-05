@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """The DRY gate (#722): each value, block of code, cross-language rule and written rule has one owner.
 
-    dry_check.py [--root DIR] [--data FILE] [--init | --shrink | --list] [magic|duplicates|twins|documents]...
+    dry_check.py [--root DIR] [--data FILE] [--init | --shrink | --list] [magic|duplicates|twins|documents|retired]...
 
-Four checks, each reading its section of `dry-check.json` at the repository root (rules and schema:
-skd-project-standards `references/dry-checks.md`). A check whose section is absent is skipped, and says so.
+Five checks, each reading its section of `dry-check.json` at the repository root (rules and schema:
+bench-project-standards `references/dry-checks.md`). A check whose section is absent is skipped, and says so.
 
 - magic: a number, duration, URL, system path, port, colour or repeated phrase with no name, in Python,
   shell, Go or JavaScript. Ratchet per file and class (`magicValues.counts`).
@@ -16,6 +16,9 @@ skd-project-standards `references/dry-checks.md`). A check whose section is abse
   (`twins`, one row per rule).
 - documents: a page over its byte budget, and the same rule sentence written in two documents.
   Ratchet per file (`documents.repeated`).
+- retired: a renamed thing's old name, written again. Each `retired.terms` row names the term, the name
+  to use and the globs where it may stay; ratchet per file and term (`retired.counts`), so a file with no
+  row allows none (#1713).
 
 A count above its row fails and names each line. A count below its row fails too, so a ratchet only
 goes down: `--shrink` lowers the rows and never raises one. `--init` records today's counts once, for
@@ -40,9 +43,10 @@ import subprocess
 import sys
 
 DATA_FILE = "dry-check.json"
-CHECKS = ("magic", "duplicates", "twins", "documents")
-SECTION = {"magic": "magicValues", "duplicates": "duplicates", "twins": "twins", "documents": "documents"}
+CHECKS = ("magic", "duplicates", "twins", "documents", "retired")
+SECTION = {"magic": "magicValues", "duplicates": "duplicates", "twins": "twins", "documents": "documents", "retired": "retired"}
 EXIT_FINDING, EXIT_USAGE = 1, 2
+SHEBANG_BYTES = 200  # the first line of a file is read this far to find its interpreter
 
 SUFFIXES = {
     ".go": "go", ".py": "python", ".sh": "shell", ".bash": "shell",
@@ -67,7 +71,7 @@ def language(root: pathlib.Path, path: str) -> str | None:
         return SUFFIXES.get(suffix)
     try:
         with open(root / path, "rb") as handle:
-            first = handle.readline(200).decode("utf-8", "replace")
+            first = handle.readline(SHEBANG_BYTES).decode("utf-8", "replace")
     except OSError:
         return None
     if not first.startswith("#!"):
@@ -132,7 +136,8 @@ PORT = re.compile(r"(?:\blocalhost|127\.0\.0\.1|\[::1\]|0\.0\.0\.0)?:\d{4,5}\b")
 COLOUR = re.compile(r"^#(?=[0-9]*[a-fA-F])(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$"
                     r"|^(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix)\((?:[^()]|\([^()]*\))*\)$")
 SENTENCE = re.compile(r"^[A-Z][a-z]+(?: [^\s]+){2,}[.!?…]?$")
-REPEATED_MINIMUM, REPEATED_TIMES = 12, 3
+REPEATED_MINIMUM = 12  # characters of a repeated phrase
+REPEATED_TIMES = 3  # times it must repeat
 VALUE_SHOWN = 60
 BEFORE_TOKEN = 24  # characters read back for a Go log call before a sentence
 
@@ -442,7 +447,8 @@ def magic_record(found, section, shrink):
 
 # ---------- duplicates: repeated blocks of code ----------
 
-WINDOW, REPEATS = 4, 3
+WINDOW = 4  # lines in a block
+REPEATS = 3  # times a block must repeat
 IDENTICAL_LINES = 50  # a whole copied file: one owner and an import, never two copies (#1237)
 COMMENT = {"python": "#", "shell": "#", "javascript": "//", "go": "//", "swift": "//"}
 STRING_ANY = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|`(?:\\.|[^`\\])*`')
@@ -455,6 +461,17 @@ NOT_A_BLOCK = re.compile(
     r"(async\s+)?def test\w*\(|(it|test|describe)\s*\(|func Test\w*\(|@Test\b|(@\w+\s+)*func test\w*\(|test_\w+\s*\(\)\s*\{|"
     r"(export\s+)?(const|let|var|readonly|declare\s+-\w+)?\s*[A-Z_][A-Z0-9_]*\s*=|case\b|default:)"
 )
+# A named value of any case: one name bound to one literal, bare or through one call such as
+# `String(localized: "Next Page")` or `t("next")`, so a table of localized words is no block (#2431),
+# also with further labeled literals, such as a translator's `comment: "..."` (#2460).
+# A method on a value (`text.split("\n")`) is logic, so the call is one plain name. Shell is left
+# out: its `name="$value"` lines are steps of a script, not a word table.
+NAMED_VALUE = re.compile(
+    r"^((export|public|private|internal|fileprivate|static|readonly)\s+)*(const|let|var)?\s*[A-Za-z_]\w*"
+    r"(\s*:\s*[\w.?]+)?\s*:?=\s*(?P<call>\w+\(\s*(\w+:\s*)?)?"
+    r"(\"(?:\\.|[^\"\\])*\"|'(?:\\.|[^'\\])*'|-?\d+(?:\.\d+)?)"
+    r"(?(call)(\s*,\s*\w+:\s*(\"(?:\\.|[^\"\\])*\"|'(?:\\.|[^'\\])*'|-?\d+(?:\.\d+)?))*\s*\))\s*[,;]?$"
+)
 KEYWORDS = frozenset(
     "and as assert async await break case catch class const continue def default defer del do done elif "
     "else enum esac export extends false fi finally for from func function go if import in is lambda let local "
@@ -463,10 +480,17 @@ KEYWORDS = frozenset(
 )
 
 
-def normalise(line: str, lang: str) -> str:
+def normalise(line: str, lang: str) -> str | None:
     """The line's shape: no comment, literals blanked, names as `v`, called names and members kept.
-    Empty when it names nothing a copy could share."""
+    Empty when it names nothing a copy could share; None for a named value that would have a shape,
+    which ends a block, so skipping it never joins the lines around it into a new one (#2468)."""
     text = line.strip()
+    if lang != "shell" and NAMED_VALUE.match(text):
+        return None if shape(text, lang) else ""
+    return shape(text, lang)
+
+
+def shape(text: str, lang: str) -> str:
     if not text or NOT_A_BLOCK.match(text):
         return ""
     text = STRING_ANY.sub('""', text)
@@ -490,7 +514,8 @@ def normalise(line: str, lang: str) -> str:
 
 
 def significant(text: str, lang: str):
-    return [(n, norm) for n, raw in enumerate(text.splitlines(), 1) if (norm := normalise(raw, lang))]
+    """(line, shape) of each line with a shape; a line that ends a block keeps None as its shape."""
+    return [(n, norm) for n, raw in enumerate(text.splitlines(), 1) if (norm := normalise(raw, lang)) != ""]
 
 
 def groups(files: dict[str, tuple[str, str]]):
@@ -500,6 +525,8 @@ def groups(files: dict[str, tuple[str, str]]):
     for path, rows in lines.items():
         for i in range(len(rows) - WINDOW + 1):
             key = tuple(norm for _, norm in rows[i:i + WINDOW])
+            if None in key:
+                continue
             # A window that overlaps or touches the last one with the same lines in this file is one
             # region (a table, a run of the same call), not a second copy.
             last = seen.get((key, path))
@@ -733,8 +760,76 @@ def documents_record(found, section, shrink):
     return {**section, "repeated": {p: n for p, n in sorted(counts.items()) if n}}
 
 
-RUN = {"magic": magic_check, "duplicates": duplicates_check, "twins": twins_check, "documents": documents_check}
-RECORD = {"magic": (magic_record, "counts"), "duplicates": (duplicates_record, "counts"), "documents": (documents_record, "repeated")}
+# ---------- retired: a renamed thing never comes back under its old name (#1713) ----------
+
+
+class DataError(Exception):
+    """A section the check cannot read: exit 2, never a finding."""
+
+
+def retired_terms(section):
+    """Each `terms` row with its compiled pattern: the exact term on a word boundary, case-sensitive, its
+    words separated by any whitespace, so a line break inside it still counts (#1828)."""
+    rows = []
+    for row in section.get("terms", []):
+        if not isinstance(row, dict):
+            raise DataError(f"a retired row is an object with term, use and keep: {row!r}")
+        term, use = str(row.get("term") or "").strip(), str(row.get("use") or "").strip()
+        if not term or not use:
+            raise DataError(f"a retired row needs its term and the name to use instead: {row}")
+        keep = row.get("keep", [])
+        if not isinstance(keep, list) or not all(isinstance(glob, str) for glob in keep):
+            raise DataError(f"a retired row's keep is a list of globs: {row}")
+        words = r"\s+".join(re.escape(word) for word in term.split())
+        rows.append((row, re.compile(r"(?<![\w-])" + words + r"(?![\w-])")))
+    return rows
+
+
+def retired_found(root, paths, section):
+    """(path, line, row) for each use of a retired term outside its `keep` globs and the data file."""
+    found = []
+    rows = retired_terms(section)
+    for path in paths:
+        if path == DATA_FILE:
+            continue
+        wanted = [(row, pattern) for row, pattern in rows if not matches(path, row.get("keep", []))]
+        if not wanted:
+            continue
+        text = read(root, path)
+        for row, pattern in wanted:
+            found += [(path, text.count("\n", 0, match.start()) + 1, row) for match in pattern.finditer(text)]
+    return found
+
+
+def retired_counts(found):
+    return collections.Counter((path, row["term"]) for path, _, row in found)
+
+
+def retired_check(root, paths, section):
+    found = retired_found(root, paths, section)
+    counts = {(p, t): n for p, terms in section.get("counts", {}).items() for t, n in terms.items()}
+    lines = collections.defaultdict(list)
+    for path, number, row in found:
+        issue = f" (#{row['issue']})" if row.get("issue") else ""
+        lines[(path, row["term"])].append(f"{path}:{number}: «{row['term']}» is retired: write «{row['use']}»{issue}")
+    return ratchet(retired_counts(found), counts, {}, "uses of a retired term", lines), found, f"{len(found)} retired uses"
+
+
+def retired_record(found, section, shrink):
+    have, old = retired_counts(found), section.get("counts", {})
+    keys = {(p, t) for p, terms in old.items() for t in terms} if shrink else set(have)
+    counts = {}
+    for path, term in keys:
+        left = min(have.get((path, term), 0), old[path][term]) if shrink else have[(path, term)]
+        if left:
+            counts.setdefault(path, {})[term] = left
+    return {**section, "counts": {p: dict(sorted(t.items())) for p, t in sorted(counts.items())}}
+
+
+RUN = {"magic": magic_check, "duplicates": duplicates_check, "twins": twins_check, "documents": documents_check,
+       "retired": retired_check}
+RECORD = {"magic": (magic_record, "counts"), "duplicates": (duplicates_record, "counts"), "documents": (documents_record, "repeated"),
+          "retired": (retired_record, "counts")}
 
 
 def describe(check, item):
@@ -746,6 +841,9 @@ def describe(check, item):
     if check == "documents":
         path, line, (first, first_line), sentence = item
         return f"{path}:{line}: as {first}:{first_line}: {sentence[:VALUE_SHOWN]}"
+    if check == "retired":
+        path, line, row = item
+        return f"{path}:{line}: {row['term']}"
     return f"{item.get('rule')}: {item.get('owner')} / {item.get('other')}"
 
 
@@ -793,7 +891,12 @@ def main(argv: list[str]) -> int:
             print(f"dry-check: {check} skipped, no `{name}` section in {data_path.name}")
             continue
         section = data[name]
-        problems, found, summary = RUN[check](root, paths, section)
+        try:
+            problems, found, summary = RUN[check](root, paths, section)
+        except DataError as error:
+            print(f"dry-check: {check}: {error}", file=sys.stderr)
+            status = max(status, EXIT_USAGE)
+            continue
         if mode == "list":
             for item in found:
                 print(f"{check}: {describe(check, item)}")
