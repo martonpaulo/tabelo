@@ -33,7 +33,7 @@
 		"@tabelo/ui": "workspace:*",
 		"@tabler/icons-react": "catalog:",
 		"@tailwindcss/vite": "^4.3.5",
-		"papaparse": "^5.7.1",
+		"papaparse": "^5.7.2",
 		"react": "catalog:",
 		"react-dom": "catalog:",
 		"string-width": "9.0.0",
@@ -47,7 +47,7 @@
 		"@playwright/test": "^1.66.0",
 		"@tabelo/config": "workspace:*",
 		"@types/node": "catalog:",
-		"@types/papaparse": "^5.5.2",
+		"@types/papaparse": "^5.5.3",
 		"@types/react": "catalog:",
 		"@types/react-dom": "catalog:",
 		"@vite-pwa/assets-generator": "^2.0.0",
@@ -59,6 +59,6 @@
 		"vitest": "^4.1.12",
 		"workbox-window": "^7.4.0",
 		"@tabelo/agent-bridge": "workspace:*",
-		"@modelcontextprotocol/sdk": "1.32.2"
+		"@modelcontextprotocol/sdk": "1.32.3"
 	}
 }

@@ -16,9 +16,9 @@
 		"test": "node --test --test-timeout=15000 src/*.test.ts"
 	},
 	"dependencies": {
-		"@modelcontextprotocol/sdk": "1.32.2",
+		"@modelcontextprotocol/sdk": "1.32.3",
 		"@tabelo/agent-protocol": "workspace:*",
-		"ws": "8.23.2"
+		"ws": "8.23.3"
 	},
 	"devDependencies": {
 		"@tabelo/config": "workspace:*",
