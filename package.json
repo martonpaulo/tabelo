@@ -26,11 +26,11 @@
 		"postinstall": "node apps/web/write-launch-config.js"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.6.10",
+		"@biomejs/biome": "2.6.11",
 		"@tabelo/config": "workspace:*",
 		"@types/node": "catalog:",
 		"husky": "^9.1.7",
-		"knip": "^6.55.0",
+		"knip": "^6.56.2",
 		"lint-staged": "^17.7.0",
 		"typescript": "catalog:"
 	},
