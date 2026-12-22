@@ -19,11 +19,7 @@ import {
 } from "@/workspace/layout";
 
 type AppCommand =
-	| "undo"
-	| "redo"
-	| "newTable"
-	| "deleteTable"
-	| "downloadTable";
+	"undo" | "redo" | "newTable" | "deleteTable" | "downloadTable";
 type PaneCommand =
 	| "closeView"
 	| "zoomOut"

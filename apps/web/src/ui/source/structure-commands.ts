@@ -194,8 +194,7 @@ export type SourceStructureCommand =
 // document step and returns where the caret belongs in the regenerated text,
 // or null when the document did not change.
 export type SourceStructurePlan =
-	| Refused
-	| { readonly ok: true; readonly run: () => SourceCaretTarget | null };
+	Refused | { readonly ok: true; readonly run: () => SourceCaretTarget | null };
 
 function caretAt(
 	row: number,

@@ -129,9 +129,7 @@ export function validateLibraryIndex(raw: unknown):
 export type { PersistedDraft, PersistedState } from "./state-schema";
 
 export type PersistenceFailureReason =
-	| "invalid-json"
-	| "current-schema-invalid"
-	| "future-version";
+	"invalid-json" | "current-schema-invalid" | "future-version";
 
 export type LoadOutcome =
 	| { readonly status: "empty" }

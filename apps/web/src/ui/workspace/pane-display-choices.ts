@@ -21,9 +21,7 @@ const OFF = "off";
 
 type BooleanSegment = typeof ON | typeof OFF;
 export type DisplaySegment =
-	| typeof FOLLOW_DEFAULT
-	| BooleanSegment
-	| SpaceIndicators;
+	typeof FOLLOW_DEFAULT | BooleanSegment | SpaceIndicators;
 
 // Every setting a pane may override, in the order the defaults are stored.
 const SOURCE_DISPLAY_KEYS = Object.keys(

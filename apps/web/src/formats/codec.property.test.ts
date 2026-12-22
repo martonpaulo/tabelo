@@ -439,10 +439,7 @@ describe("source position mapping properties", () => {
 // The edited element must read differently from its neighbours, because text
 // that repeats a line cannot say which of two identical lines it removed.
 type StructureEdit =
-	| "delete row"
-	| "insert row"
-	| "delete column"
-	| "insert column";
+	"delete row" | "insert row" | "delete column" | "insert column";
 
 // The intended document and the index of the deleted or inserted element.
 function applyStructureEdit(

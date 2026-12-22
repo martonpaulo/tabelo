@@ -10,11 +10,7 @@ export type Alignment = (typeof ALIGNMENTS)[number];
 // The formatting a run of text can carry, in its one canonical order. See
 // docs/adr/0011 for the model and why code cannot combine with the others.
 export type InlineMark =
-	| "bold"
-	| "italic"
-	| "underline"
-	| "strikethrough"
-	| "code";
+	"bold" | "italic" | "underline" | "strikethrough" | "code";
 
 // A run of text and the marks on all of it. Line breaks are ordinary `\n`
 // characters inside the text.

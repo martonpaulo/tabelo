@@ -29,13 +29,7 @@ export type ViewKind = "grid" | "source" | "preview";
 // CodeMirror extension so the registry stays free of editor imports and the
 // editor itself can be lazy-loaded.
 export type HighlightLanguage =
-	| "markdown"
-	| "delimited"
-	| "html"
-	| "jira"
-	| "json"
-	| "records"
-	| "plain";
+	"markdown" | "delimited" | "html" | "jira" | "json" | "records" | "plain";
 
 // What Tab and Shift+Tab do inside a source editor (#54). Neither ever moves
 // focus out of the pane: Escape is the exit.
