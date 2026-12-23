@@ -1,17 +1,23 @@
+<!-- header:start: written by readme_header.py from product.json; never edit by hand -->
+
 <div align="center">
 
 <img src="apps/web/public/social-card.jpg" width="100%" alt="Tabelo: edit one table in every view. The JSON, Markdown and Table panes of one table of cities, with the same cell, Lisbon, lit in all three.">
 
 # Tabelo
 
-Edit one table as a grid, Markdown, CSV, TSV, HTML, Jira, JSON or records, with every view
-synchronized and everything running in your browser.
+Edit one table visually or as Markdown, CSV or JSON, always in sync and entirely in your browser: no account, no server, no upload.
 
-[![Validate](https://github.com/martonpaulo/tabelo/actions/workflows/validate.yml/badge.svg)](https://github.com/martonpaulo/tabelo/actions/workflows/validate.yml) [![Deploy](https://github.com/martonpaulo/tabelo/actions/workflows/deploy.yml/badge.svg)](https://github.com/martonpaulo/tabelo/actions/workflows/deploy.yml)
+<a href="https://table.martonpaulo.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/header/open-in-your-browser-dark.svg"><img src="docs/readme/header/open-in-your-browser-light.svg" height="66" align="middle" alt="Open in your Browser"></picture></a>
 
-[![React 19.3](https://img.shields.io/badge/React-19.3-informational.svg)](https://react.dev) [![Vite 8.3](https://img.shields.io/badge/Vite-8.3-informational.svg)](https://vite.dev) [![TypeScript 6.0](https://img.shields.io/badge/TypeScript-6.0-informational.svg)](https://www.typescriptlang.org)
+<a href="https://github.com/martonpaulo/tabelo#readme"><img src="https://img.shields.io/badge/works%20with-Chromium-1e3c68?style=flat&amp;labelColor=30363d" height="20" alt="works with Chromium"></a>
+
+<a href="https://github.com/martonpaulo/tabelo/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/martonpaulo/tabelo/validate.yml?branch=main&amp;style=flat&amp;labelColor=30363d&amp;label=validate" height="20" alt="validate"></a>
+<a href="https://github.com/martonpaulo/tabelo/actions/workflows/deploy.yml"><img src="https://img.shields.io/github/actions/workflow/status/martonpaulo/tabelo/deploy.yml?branch=main&amp;style=flat&amp;labelColor=30363d&amp;label=deploy" height="20" alt="deploy"></a>
 
 </div>
+
+<!-- header:end -->
 
 Tabelo is a table editor for the moments when a spreadsheet is **too much**, but hand-editing pipes
 and commas is no fun either. Change a cell in the visual table and the Markdown updates. Fix the CSV

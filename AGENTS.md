@@ -54,7 +54,7 @@ describes the migration and its downstream effects.
   `main` and pushed to `main` directly, never through a pull request
 - Commit policy: commit automatically on task completion, one concern per
   commit, landing on `main` as the branch workflow above describes
-- Asset folders: `apps/web/public/social-card.jpg`: the picture a shared link shows, drawn by `pnpm -C apps/web social-card`.
+- Asset folders: `apps/web/public/social-card.jpg`: the picture a shared link shows, drawn by `pnpm -C apps/web social-card`; `design/glyph/`: the one-color mark the README header draws; `docs/readme/header/`: the header's pictures, written with the top of `README.md` by Workbench's `readme_header.py` from `product.json`, never by hand.
 - Push policy: push `main` automatically after committing; a cloud session pushes `main` too, only for a `runs: cloud` issue whose gates all ran there ([#534](https://github.com/martonpaulo/tabelo/issues/534)).
   No pull request is opened, and no automated reviewer is waited for
 - Cloud hand-off: on (owner, 2026-11-28): a cloud session also delivers the `[cloud]` Tasks of a split issue, on `cloud/<issue>` when it cannot push `main`.

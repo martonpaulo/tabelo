@@ -1,0 +1,49 @@
+{
+	"$schema": "https://raw.githubusercontent.com/martonpaulo/workbench/main/skills/bench-setup/assets/product.schema.json",
+	"id": "tabelo",
+	"model": "browser",
+	"colors": {
+		"action": {
+			"fill": "#f5a524",
+			"text": "#1a1206"
+		},
+		"brand": "#1e3c68"
+	},
+	"sentence": "Edit one table visually or as Markdown, CSV or JSON, always in sync and entirely in your browser: no account, no server, no upload.",
+	"cover": {
+		"path": "apps/web/public/social-card.jpg",
+		"alt": "Tabelo: edit one table in every view. The JSON, Markdown and Table panes of one table of cities, with the same cell, Lisbon, lit in all three.",
+		"offer": "Free in your browser, open source"
+	},
+	"listings": [
+		{
+			"store": "microsoft-store",
+			"state": "planned",
+			"issue": "https://github.com/martonpaulo/tabelo/issues/628"
+		}
+	],
+	"glyph": {
+		"path": "design/glyph/tabelo.svg"
+	},
+	"ways": [
+		{
+			"words": "Open in your Browser",
+			"url": "https://table.martonpaulo.com/"
+		}
+	],
+	"facts": [
+		{
+			"label": "works with",
+			"value": "Chromium",
+			"url": "https://github.com/martonpaulo/tabelo#readme"
+		}
+	],
+	"states": [
+		{
+			"label": "validate"
+		},
+		{
+			"label": "deploy"
+		}
+	]
+}

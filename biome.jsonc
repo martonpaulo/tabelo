@@ -28,7 +28,9 @@
 			"!**/wrangler.jsonc",
 			"!**/.source",
 			"!**/convex/_generated",
-			"!.claude"
+			"!.claude",
+			// Written and compared byte for byte by Workbench's readme_header.py.
+			"!docs/readme/header"
 		]
 	},
 	"formatter": {
