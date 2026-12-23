@@ -483,7 +483,7 @@ export const copy = {
 		title: "Erase everything Tabelo stored?",
 		description:
 			"Every table, its layout, and your settings are deleted, and Tabelo starts as it did the first time. Nothing can be recovered.",
-		confirm: "Erase everything",
+		confirm: product.eraseEverythingLabel,
 	},
 
 	// Asked when incoming JSON holds numbers a double cannot hold (#548).
@@ -957,7 +957,8 @@ export const copy = {
 		openAppMenuWithUpdate: "Tabelo menu, update available",
 		github: product.sourceLabel,
 		// Opens the prefilled bug form on GitHub (#606).
-		reportBug: "Report a bug",
+		reportBug: product.reportBugLabel,
+		privacy: product.privacyLabel,
 		dismiss: "Dismiss",
 		undo: "Undo",
 		redo: "Redo",
@@ -1275,6 +1276,7 @@ export const copy = {
 		intro: `${product.description}.`,
 		credit: product.creditLabel,
 		source: product.sourceLabel,
+		privacy: product.privacyLabel,
 		emptyAction: "Start with an empty table",
 		emptyDetail: (columns: number) => `${columns} columns, ready to type`,
 		pasteAction: "Paste a table",

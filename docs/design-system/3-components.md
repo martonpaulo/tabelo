@@ -241,8 +241,9 @@ undo and redo pair follows as an untitled group, because the table it walks
 was just read above it. `Workspace` holds `Add view` and `Change layout`, with
 `Settings` and the agent connection below them under a separator. The menu has
 no brand row: the trigger is the product's own mark. Its footer is one line,
-the product and its copyright in muted text beside two icon links: the prefilled
-bug form (`Report a bug`, #606) and the source.
+the product and its copyright in muted text beside three icon links: the
+prefilled bug form (`Report a bug`, #606), the privacy page (`Privacy`, #628)
+and the source. Each opens in a new tab, so the table stays open.
 
 A table's options list `Open table` (except on the open one), `Rename table`,
 `Duplicate table`, the whole-table commands `Transpose table` and `Remove blanks`
@@ -500,10 +501,16 @@ and the primary starting action comes last, at the far right. Their DOM and
 focus order follows that same semantic priority. The surface grows to the row's
 intrinsic width and the action row never becomes a scroll container.
 
-The credit and source links under the actions keep the `text-xs` helper size
-and are each at least 1.5rem tall, the WCAG 2.5.8 target minimum, through
-vertical padding rather than larger text, with no gap between the two lines
-(owner, 2026-09-19).
+The credit, source and privacy links under the actions keep the `text-xs`
+helper size and are each at least 1.5rem tall, the WCAG 2.5.8 target minimum,
+through vertical padding rather than larger text, with no gap between the lines
+(owner, 2026-09-19; privacy line on #628).
+
+The privacy page at `/privacy` (#628) is a static document, not part of the
+application: it reuses the static introduction's column, type and link style
+(`max-w-xl`, `text-sm` muted body, `text-foreground` headings and underlined
+links), loads no script, and keeps the shell's stylesheet, so it wears the one
+dark palette. Its text lives in `product.ts` like the introduction's.
 
 ### A pane's own tool bar
 

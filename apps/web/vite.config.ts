@@ -7,9 +7,11 @@ import { product } from "./src/copy/product";
 import { THEME_COLOR } from "./src/preferences/contract";
 import {
 	createNotFoundPage,
+	createPrivacyDocument,
 	createProductMetadata,
 	createStaticIntro,
 } from "./src/product-metadata";
+import { createWebManifest } from "./src/web-manifest";
 import { devServerPort, previewServerPort } from "./worktree-ports";
 
 // GitHub Pages serves this project from the root of table.martonpaulo.com.
@@ -162,7 +164,7 @@ export default defineConfig({
 					.replaceAll("__TABELO_DOCUMENT_TITLE__", product.documentTitle)
 					.replaceAll("__TABELO_DESCRIPTION__", product.description)
 					.replace("__TABELO_PRODUCT_METADATA__", productMetadata)
-					.replace("__TABELO_STATIC_INTRO__", createStaticIntro())
+					.replace("__TABELO_STATIC_INTRO__", createStaticIntro(base))
 					.replace("__TABELO_THEME_COLOR__", THEME_COLOR),
 		},
 		{
@@ -197,6 +199,26 @@ export default defineConfig({
 				});
 			},
 		},
+		{
+			// The public privacy page (#628): a static document with no script,
+			// which Pages and the preview server answer at `/privacy`. Built from
+			// the finished index.html for the same reason as 404.html, so it
+			// shares the shell's stylesheet, policy and icons. It is a second
+			// file, not a route: see docs/adr/0007.
+			name: "tabelo-privacy-page",
+			apply: "build",
+			enforce: "post",
+			generateBundle(_options, bundle) {
+				const index = bundle["index.html"];
+				if (index?.type !== "asset")
+					throw new Error("the build emitted no index.html for privacy.html");
+				this.emitFile({
+					type: "asset",
+					fileName: "privacy.html",
+					source: createPrivacyDocument(String(index.source), base),
+				});
+			},
+		},
 		tailwindcss(),
 		react(),
 		VitePWA({
@@ -204,17 +226,7 @@ export default defineConfig({
 			// be shown in the existing FAB without a second service-worker register.
 			injectRegister: "auto",
 			registerType: "prompt",
-			manifest: {
-				name: product.name,
-				short_name: product.name,
-				description: product.description,
-				// The installed application and its splash wear the only palette
-				// the product has. Both of these previously carried light values.
-				theme_color: THEME_COLOR,
-				background_color: THEME_COLOR,
-				start_url: base,
-				scope: base,
-			},
+			manifest: createWebManifest(base),
 			workbox: {
 				globPatterns: precacheGlobPatterns,
 				globIgnores: precacheGlobIgnores,

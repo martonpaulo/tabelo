@@ -24,7 +24,7 @@ function escapeHtmlAttribute(value: string): string {
 // who made it, and where its source lives. A crawler that does not run
 // JavaScript reads this, and a visitor sees it for the moment before the app
 // replaces it (#362). Built from the same product copy as the interface.
-export function createStaticIntro(): string {
+export function createStaticIntro(basePath: string): string {
 	const heading = escapeHtmlAttribute(`${product.name}: ${product.tagline}`);
 	const description = escapeHtmlAttribute(product.description);
 	const author = escapeHtmlAttribute(product.author.name);
@@ -34,9 +34,91 @@ export function createStaticIntro(): string {
 		`<main class="mx-auto max-w-xl p-6 text-muted-foreground text-sm leading-relaxed">`,
 		`<h1 class="mb-2 font-semibold text-base text-foreground">${heading}</h1>`,
 		`<p>${description}.</p>`,
-		`<p class="mt-4 text-xs">${escapeHtmlAttribute(product.creditLabel)} ${link(product.author.url, author)} · ${link(product.repositoryUrl, product.sourceLabel)}</p>`,
+		`<p class="mt-4 text-xs">${escapeHtmlAttribute(product.creditLabel)} ${link(product.author.url, author)} · ${link(product.repositoryUrl, product.sourceLabel)} · ${link(privacyPagePath(basePath), product.privacyLabel)}</p>`,
 		"</main>",
 	].join("");
+}
+
+// Where the privacy page is served: `privacy.html` beside the shell, which
+// GitHub Pages and Vite both answer for the path without its extension.
+export function privacyPagePath(basePath: string): string {
+	return `${basePath}privacy`;
+}
+
+// The body of the public privacy page (#628), in the static introduction's
+// look: the same column, type and link style, so the two documents Tabelo
+// serves without its application read as one site. Built from the product
+// copy at build time, so it needs no script and opens offline from the
+// precache like the shell does. The page text is selectable, unlike the
+// editor's chrome.
+function createPrivacyPage(basePath: string): string {
+	const { privacy } = product;
+	const text = escapeHtmlAttribute;
+	// Each link stands on its own line, so it gets the 1.5rem target the
+	// welcome surface's links reach the same way (WCAG 2.5.8).
+	const link = (href: string, label: string) =>
+		`<a href="${text(href)}" class="inline-block py-1 text-foreground underline underline-offset-2">${text(label)}</a>`;
+	const sections = privacy.sections.map((section) => {
+		const parts = [
+			`<h2 class="mb-2 font-semibold text-foreground">${text(section.heading)}</h2>`,
+		];
+		if ("items" in section)
+			parts.push(
+				`<ul class="list-disc space-y-1 pl-5">${section.items.map((item) => `<li>${text(item)}</li>`).join("")}</ul>`,
+			);
+		if ("paragraphs" in section)
+			for (const paragraph of section.paragraphs)
+				parts.push(`<p class="mt-2">${text(paragraph)}</p>`);
+		if ("link" in section)
+			parts.push(
+				`<p class="mt-2">${link(section.link.href, section.link.label)}</p>`,
+			);
+		return `<section class="mt-6">${parts.join("")}</section>`;
+	});
+	return [
+		`<main class="mx-auto max-w-xl select-text p-6 text-muted-foreground text-sm leading-relaxed">`,
+		`<p class="mb-6 text-xs">${link(basePath, privacy.back)}</p>`,
+		`<h1 class="mb-2 font-semibold text-base text-foreground">${text(privacy.title)}</h1>`,
+		`<p>${text(privacy.intro)}</p>`,
+		...sections,
+		`<p class="mt-8 text-xs">${text(privacy.updated)}</p>`,
+		"</main>",
+	].join("");
+}
+
+// The head tags the privacy page shares with the shell: the charset, the
+// Content-Security-Policy, the viewport, the theme colour, the stylesheet, the
+// icons and the manifest. The shell's title, description, sharing metadata,
+// scripts and preloads describe the application, so they stay out.
+const SHARED_HEAD_TAG =
+	/^<(?:meta (?:charset|http-equiv="Content-Security-Policy"|name="viewport"|name="theme-color")|link rel="(?:stylesheet|icon|apple-touch-icon|manifest)")/;
+
+// The whole privacy page (#628), from the finished index.html. Reading the
+// built head rather than restating it keeps the hashed stylesheet name and
+// the policy in one place, and the page loads no script at all.
+export function createPrivacyDocument(
+	indexHtml: string,
+	basePath: string,
+): string {
+	const head = indexHtml.slice(0, indexHtml.indexOf("</head>"));
+	const shared = (head.match(/<(?:meta|link)\b[^>]*>/g) ?? []).filter((tag) =>
+		SHARED_HEAD_TAG.test(tag),
+	);
+	if (!shared.some((tag) => tag.startsWith('<link rel="stylesheet"')))
+		throw new Error("index.html has no stylesheet for the privacy page");
+	const { privacy } = product;
+	return [
+		"<!doctype html>",
+		'<html lang="en">',
+		"<head>",
+		...shared,
+		`<meta name="description" content="${escapeHtmlAttribute(privacy.description)}" />`,
+		`<title>${escapeHtmlAttribute(privacy.documentTitle)}</title>`,
+		"</head>",
+		`<body>${createPrivacyPage(basePath)}</body>`,
+		"</html>",
+		"",
+	].join("\n");
 }
 
 export function createProductMetadata({

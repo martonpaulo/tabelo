@@ -22,6 +22,7 @@ import { copy } from "@/copy/copy";
 import { product } from "@/copy/product";
 import { DEFAULT_COLUMN_COUNT } from "@/core/document";
 import { listCodecs } from "@/formats";
+import { privacyPagePath } from "@/product-metadata";
 import { pasteFromClipboard } from "@/ui/clipboard-actions";
 import { importTableFile } from "@/ui/import-actions";
 import { SelectionOptionContent } from "@/ui/primitives/selection-option";
@@ -214,6 +215,12 @@ export function EmptyState({
 					<p>
 						<ExternalLinkText href={product.repositoryUrl}>
 							{copy.empty.source}
+						</ExternalLinkText>
+					</p>
+					{/* The public privacy page (#628), a document of its own. */}
+					<p>
+						<ExternalLinkText href={privacyPagePath(import.meta.env.BASE_URL)}>
+							{copy.empty.privacy}
 						</ExternalLinkText>
 					</p>
 				</div>

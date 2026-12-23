@@ -2,8 +2,10 @@ import { describe, expect, it } from "vitest";
 import { product } from "./copy/product";
 import {
 	createNotFoundPage,
+	createPrivacyDocument,
 	createProductMetadata,
 	createStaticIntro,
+	privacyPagePath,
 } from "./product-metadata";
 
 describe("createProductMetadata", () => {
@@ -142,13 +144,89 @@ describe("createNotFoundPage", () => {
 // #362: what a crawler without JavaScript reads, built from the product copy.
 describe("createStaticIntro", () => {
 	it("names the product, credits the author, and links the repository", () => {
-		const intro = createStaticIntro();
+		const intro = createStaticIntro("/");
 		expect(intro.match(/<h1\b/g)).toHaveLength(1);
 		expect(intro).toContain(`href="${product.author.url}"`);
 		expect(intro).toContain(`href="${product.repositoryUrl}"`);
 	});
 
 	it("escapes the copy it is built from", () => {
-		expect(createStaticIntro()).not.toMatch(/<(?!\/?(?:main|h1|p|a)\b)/);
+		expect(createStaticIntro("/")).not.toMatch(/<(?!\/?(?:main|h1|p|a)\b)/);
+	});
+
+	it("links the privacy page under the base the build is made for", () => {
+		expect(createStaticIntro("/")).toContain('href="/privacy"');
+		expect(createStaticIntro("/tabelo/")).toContain('href="/tabelo/privacy"');
+	});
+});
+
+// #628: the public privacy page, made from the finished index.html.
+describe("createPrivacyDocument", () => {
+	const built = `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111111" />
+    <meta name="description" content="the shell" />
+    ${createProductMetadata({ basePath: "/", siteOrigin: "https://table.martonpaulo.com" })}
+    <link rel="preload" href="/logo.svg" as="image" type="image/svg+xml" />
+    <title>the shell</title>
+    <script type="module" crossorigin src="/assets/index-abc.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-abc.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-abc.css">
+  <link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png"></head>
+  <body><div id="app"></div></body>
+</html>`;
+
+	it("shares the shell's stylesheet, policy, icons and manifest", () => {
+		const page = createPrivacyDocument(built, "/");
+		for (const tag of [
+			'<meta charset="UTF-8" />',
+			'<meta http-equiv="Content-Security-Policy"',
+			'<meta name="viewport"',
+			'<meta name="theme-color"',
+			'<link rel="stylesheet" crossorigin href="/assets/index-abc.css">',
+			'<link rel="manifest"',
+			'<link rel="icon"',
+			'<link rel="apple-touch-icon"',
+		])
+			expect(page).toContain(tag);
+	});
+
+	it("loads no script and claims none of the application's metadata", () => {
+		const page = createPrivacyDocument(built, "/");
+		expect(page).not.toContain("<script");
+		expect(page).not.toContain("modulepreload");
+		expect(page).not.toContain('rel="preload"');
+		expect(page).not.toContain("og:");
+		expect(page).not.toContain('rel="canonical"');
+		expect(page).not.toContain('id="app"');
+		expect(page.match(/<title>/g)).toHaveLength(1);
+		expect(page.match(/<meta name="description"/g)).toHaveLength(1);
+		expect(page.match(/<h1\b/g)).toHaveLength(1);
+	});
+
+	it("links back to the application under its base", () => {
+		expect(createPrivacyDocument(built, "/tabelo/")).toContain(
+			'href="/tabelo/"',
+		);
+		expect(privacyPagePath("/tabelo/")).toBe("/tabelo/privacy");
+	});
+
+	it("refuses a shell with no stylesheet to share", () => {
+		expect(() =>
+			createPrivacyDocument("<html><head></head></html>", "/"),
+		).toThrow("stylesheet");
+	});
+
+	it("escapes the copy it is built from", () => {
+		const body = createPrivacyDocument(built, "/").split("<body>")[1] ?? "";
+		expect(body).not.toMatch(
+			/<(?!\/?(?:main|section|h1|h2|ul|li|p|a|body|html)\b)/,
+		);
 	});
 });

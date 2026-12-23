@@ -40,6 +40,7 @@ import {
 	IconPencil,
 	IconPlug,
 	IconRefresh,
+	IconShieldLock,
 	IconTableMinus,
 	IconTrash,
 } from "@tabler/icons-react";
@@ -66,6 +67,7 @@ import {
 	runHistory,
 	subscribeHistory,
 } from "@/history/coordinator";
+import { privacyPagePath } from "@/product-metadata";
 import type { PwaUpdate } from "@/pwa/use-pwa-update";
 import { reportBugUrl } from "@/report-bug";
 import { transposeLimitError, useTabeloStore } from "@/state/store";
@@ -358,6 +360,19 @@ export function AppMenu({
 					}
 				>
 					<IconBug aria-hidden className="text-muted-foreground" />
+				</DropdownMenuItem>
+				<DropdownMenuItem
+					aria-label={copy.actions.privacy}
+					className="px-2"
+					render={
+						<a
+							href={privacyPagePath(import.meta.env.BASE_URL)}
+							target="_blank"
+							rel="noreferrer"
+						/>
+					}
+				>
+					<IconShieldLock aria-hidden className="text-muted-foreground" />
 				</DropdownMenuItem>
 				<DropdownMenuItem
 					aria-label={copy.actions.github}

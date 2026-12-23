@@ -209,8 +209,9 @@ there. Those formats cannot express alignment, so Tabelo quietly remembers it.
   when you return. The app menu lists them and switches between them, and
   **New table** adds one beside the others instead of replacing anything.
 - **Works offline.** A service worker caches the app on your first visit. No
-  install prompt, no app store, nothing to accept. When an update is ready, the
-  Tabelo button marks it and offers a reload after saving the current table.
+  install prompt and nothing to accept. When an update is ready, the Tabelo
+  button marks it and offers a reload after saving the current table. A
+  Microsoft Store listing of the same site is in preparation.
 
 ### What it deliberately doesn't do
 
@@ -288,7 +289,9 @@ holds the working agreements.
 ## Privacy
 
 Editing never sends your data anywhere. There is no backend, no account, and no
-telemetry of any kind. Your tables live in `localStorage` on your machine.
+telemetry of any kind. Your tables live in `localStorage` on your machine. The
+[privacy page](https://table.martonpaulo.com/privacy) says what is stored, and
+what goes over the network.
 Clear your browser storage and they are gone: there is no copy anywhere else,
 including with us.
 
