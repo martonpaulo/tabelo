@@ -19,7 +19,7 @@ describes the migration and its downstream effects.
 - Code name: `Tabelo`
 - Slug: `tabelo`
 - Identifier name: `tabelo`
-- Description: edit one table visually or through synchronized text formats, entirely in your browser
+- Benefit-first description: Edit one table visually or as Markdown, CSV or JSON, always in sync and entirely in your browser: no account, no server, no upload.
 - Repository: `martonpaulo/tabelo` (public)
 - Public identifiers: workspace app `web`; optional local helper
   `@tabelo/agent-bridge`; internal packages `@tabelo/ui`, `@tabelo/config`, and
