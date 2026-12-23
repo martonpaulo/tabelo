@@ -19,6 +19,7 @@ describes the migration and its downstream effects.
 - Code name: `Tabelo`
 - Slug: `tabelo`
 - Identifier name: `tabelo`
+- Icon: `apps/web/public/apple-touch-icon-180x180.png`
 - Benefit-first description: Edit one table visually or as Markdown, CSV or JSON, always in sync and entirely in your browser: no account, no server, no upload.
 - Repository: `martonpaulo/tabelo` (public)
 - Public identifiers: workspace app `web`; optional local helper
