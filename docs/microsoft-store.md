@@ -41,8 +41,11 @@ agent connector is not submitted to any store (owner, 2026-12-23). Microsoft's p
 
 Each step takes less than two minutes, except the package check on Windows.
 
-1. Open [Partner Center](https://partner.microsoft.com/dashboard) with your personal Microsoft account,
-   enroll in the Windows developer program as an **individual**, and accept the agreement.
+1. Open [storedeveloper.microsoft.com](https://storedeveloper.microsoft.com), select **Get started for
+   free**, then **Individual developer**, sign in with your personal Microsoft account, pass the identity
+   check (an official document and a selfie) and accept the agreement. Start only from this address:
+   other paths lead to the older registration. Afterwards,
+   [Partner Center](https://partner.microsoft.com/dashboard) is the console.
 2. In **Workspaces**, select **Apps and games**, then **New product** > **MSIX or PWA app**. Type
    `Tabelo` and select **Reserve product name**.
 3. Open **Product management** > **Product identity** and copy the three
