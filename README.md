@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="apps/web/public/social-card.jpg" width="100%" alt="Tabelo: edit one table in every view, always in sync. The Markdown and Table panes of one workspace showing the same table.">
+<img src="apps/web/public/social-card.jpg" width="100%" alt="Tabelo: edit one table in every view. The JSON, Markdown and Table panes of one table of cities, with the same cell, Lisbon, lit in all three.">
 
 # Tabelo
 

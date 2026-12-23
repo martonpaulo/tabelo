@@ -21,7 +21,7 @@ export const product = {
 	description:
 		"Edit one table as a visual grid or as Markdown, CSV, TSV, HTML, Jira, JSON or Records, every view kept in sync, entirely in your browser",
 	socialCardAlt:
-		"Tabelo on a denim card: the Markdown and Table panes of one workspace showing the same table of cities, kept in sync.",
+		"Tabelo: edit one table in every view. The JSON, Markdown and Table panes of one table of cities, with the same cell, Lisbon, lit in all three.",
 	openGraphType: "website",
 	twitterCard: "summary_large_image",
 } as const;
