@@ -128,4 +128,18 @@ describe("build inputs", () => {
 			expect(BUILD_INPUTS).toContain(`../../packages/${directoryOf.get(name)}`);
 		}
 	});
+
+	it("list every file the Vite configuration reads beside itself", () => {
+		const here = dirname(fileURLToPath(import.meta.url));
+		const config = readFileSync(join(here, "vite.config.ts"), "utf8");
+		const beside = [...config.matchAll(/from "\.\/([^"/]+)"/g)].map(
+			([, name]) => `${name}.ts`,
+		);
+		expect(beside).toContain("pwa-precache.ts");
+		// The PWA plugin finds this one by its name, so no import shows it.
+		expect(config).toMatch(/pwaAssets: \{[^}]*config: true/);
+		for (const file of [...beside, "pwa-assets.config.ts"]) {
+			expect(BUILD_INPUTS).toContain(file);
+		}
+	});
 });

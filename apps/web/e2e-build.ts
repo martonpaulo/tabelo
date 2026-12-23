@@ -27,6 +27,8 @@ export const BUILD_INPUTS = [
 	"public",
 	"index.html",
 	"vite.config.ts",
+	"pwa-assets.config.ts",
+	"pwa-precache.ts",
 	"worktree-ports.ts",
 	"tsconfig.json",
 	"package.json",
