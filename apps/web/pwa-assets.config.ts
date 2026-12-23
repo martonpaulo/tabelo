@@ -6,18 +6,23 @@ import {
 // One source for every derivative: the mark the floating trigger shows. Ordinary
 // icons keep its transparent exterior; the maskable and Apple outputs, whose
 // platforms composite transparency onto a colour of their own choosing, sit on
-// the mark's own interior colour instead. The mark's colours are a named
-// exception to the palette: see docs/design-system.md section 6, Icons
-// (#563).
+// the mark's own amber instead, so the plate runs to the edge. The maskable
+// padding keeps the whole mark inside the 80% safe zone; the Apple icon is only
+// rounded by its platform, so it needs none. See docs/design-system.md section
+// 6, Icons (#632).
+const PLATE = "#f5a524";
+const MASKABLE_PADDING = 0.15;
 const preset = {
 	...minimal2023Preset,
 	maskable: {
 		...minimal2023Preset.maskable,
-		resizeOptions: { background: "#1f1f1f" },
+		padding: MASKABLE_PADDING,
+		resizeOptions: { background: PLATE },
 	},
 	apple: {
 		...minimal2023Preset.apple,
-		resizeOptions: { background: "#1f1f1f" },
+		padding: 0,
+		resizeOptions: { background: PLATE },
 	},
 };
 

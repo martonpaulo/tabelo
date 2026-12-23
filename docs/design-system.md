@@ -199,23 +199,23 @@ cannot hover leaves it to the app menu (#588). Its accessible
 name opens with its visible words and adds the direction and the pane.
 The floating trigger has a stable accessible name, and every command inside its
 menu keeps a visible label. It displays the project mark rather than a generic
-menu glyph. The mark is a small table grid whose blue header row and two active
-centre cells form a compact T. `logo.svg` is the one source for the mark
-everywhere, the interface, the favicon, and every generated installable icon:
-its rounded grid interior is an opaque dark surface, while the padding outside
-that silhouette stays transparent. It uses one fixed palette in every browser
-theme. The generator keeps that transparent exterior in the favicon and the
-ordinary PWA icons, and composites the maskable and Apple outputs, whose
-platforms fill transparency with a colour of their own, onto `#1f1f1f`, the
-mark's own interior, with the safe-area padding those contexts need. Decided on
-#307, replacing the separate blue-field source. The mark must remain legible at
-1rem and keep the grid silhouette intact.
+menu glyph. The mark is the letter T made of table cells: five cells of a three
+by three table in ink on an amber plate, the other four drawn faintly.
+`logo.svg` is the one source for the mark everywhere, the interface, the
+favicon, and every generated installable icon: its plate is opaque, while the
+padding outside the plate stays transparent. It uses one fixed palette in every
+browser theme. The generator keeps that transparent exterior in the favicon and
+the ordinary PWA icons, and composites the maskable and Apple outputs, whose
+platforms fill transparency with a colour of their own, onto the same amber, so
+the plate runs to the edge and the mark stays inside the maskable safe zone.
+`design/glyph/tabelo.svg` is the mark alone, in one colour, for the README
+header. The mark must remain legible at 1rem and keep the T intact. Decided on
+#632, replacing the grid with a blue header row (#307).
 
-The mark's colours, `#1f1f1f`, `#4da6ff` and `#ffffff`, are the one named
-exception to the palette rule in [§2](design-system/2-tokens.md): they are the
-brand, kept as they were when Ink and Amber (#456) removed blue from the
-interface palette, and the generated icon backgrounds repeat `#1f1f1f`. No
-other asset or interface surface may use them (owner, decided on #563).
+The mark's colours are the solid amber `#f5a524` and its near-black `#1a1206`,
+both in [§2](design-system/2-tokens.md). A standalone SVG repeats them because
+it cannot read a CSS variable. The mark therefore needs no exception to the
+palette rule, and the earlier one for its blue (#563) is gone.
 
 Tooltip pointers use the shared Base UI arrow with one clipped triangular
 shape. Do not reintroduce a rotated square or build feature-specific pointers

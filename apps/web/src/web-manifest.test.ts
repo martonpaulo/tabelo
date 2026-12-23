@@ -1,4 +1,6 @@
 import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import {
 	createWebManifest,
@@ -10,6 +12,11 @@ import {
 
 const ORIGIN = "https://table.martonpaulo.com";
 const publicDir = new URL("../public/", import.meta.url);
+
+// The image reader the icon generator itself draws with.
+const sharp = createRequire(
+	createRequire(import.meta.url).resolve("@vite-pwa/assets-generator/config"),
+)("sharp");
 
 // The width and height a PNG file declares in its header chunk.
 function pngSize(path: string): { width: number; height: number } {
@@ -116,5 +123,31 @@ describe("the web app manifest", () => {
 			width: 512,
 			height: 512,
 		});
+	});
+
+	// Apple and Android cut these two to their own shape and fill transparency
+	// with their own colour, so the amber plate must reach every edge, opaque,
+	// with nothing but plate outside the area each platform promises to show:
+	// the maskable safe zone is a circle of 80% of the width
+	// (https://www.w3.org/TR/appmanifest/#icon-masks) (#632).
+	it.each([
+		["maskable-icon-512x512.png", 0.4],
+		["apple-touch-icon-180x180.png", 0.47],
+	])("fills %s with the plate outside its safe area", async (path, reach) => {
+		const { data, info } = await sharp(fileURLToPath(new URL(path, publicDir)))
+			.ensureAlpha()
+			.raw()
+			.toBuffer({ resolveWithObject: true });
+		const outside = new Set<string>();
+		for (let y = 0; y < info.height; y++) {
+			for (let x = 0; x < info.width; x++) {
+				const dx = x + 0.5 - info.width / 2;
+				const dy = y + 0.5 - info.height / 2;
+				if (Math.hypot(dx, dy) <= reach * info.width) continue;
+				const at = (y * info.width + x) * 4;
+				outside.add([...data.subarray(at, at + 4)].join(" "));
+			}
+		}
+		expect([...outside]).toEqual(["245 165 36 255"]);
 	});
 });

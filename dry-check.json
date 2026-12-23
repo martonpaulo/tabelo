@@ -23,9 +23,6 @@
 				"number": 1,
 				"url": 1
 			},
-			"apps/web/pwa-assets.config.ts": {
-				"colour": 2
-			},
 			"apps/web/src/agent/connection.ts": {
 				"number": 1,
 				"url": 1

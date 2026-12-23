@@ -1,8 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Tabelo">
-  <rect x="6.5" y="6.5" width="51" height="51" rx="7.5" fill="#1f1f1f" />
-  <path fill="#4da6ff" d="M9 9h46v13H9zM24.5 24.5h15v14H24.5zM24.5 41.5h15V55h-15z" />
-  <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
-    <rect x="6.5" y="6.5" width="51" height="51" rx="7.5" />
-    <path d="M7 23h50M7 40h50M23.5 7v50M40.5 7v50" />
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="Tabelo">
+	<!-- The T of table cells, ink on amber (#632). A browser draws the plate's
+	     faint edge; the asset generator's renderer ignores the media rule, so the
+	     full-bleed Apple and maskable icons get plain amber, not an outline. -->
+	<style>.edge{stroke-opacity:0}@media screen{.edge{stroke-opacity:.18}}</style>
+	<rect x="48" y="48" width="928" height="928" rx="208" fill="#f5a524"/>
+	<rect class="edge" x="51" y="51" width="922" height="922" rx="205" fill="none" stroke="#1a1206" stroke-width="6"/>
+	<g fill="#1a1206">
+		<rect x="176" y="176" width="186" height="186" rx="28"/>
+		<rect x="419" y="176" width="186" height="186" rx="28"/>
+		<rect x="662" y="176" width="186" height="186" rx="28"/>
+		<rect x="419" y="419" width="186" height="186" rx="28"/>
+		<rect x="419" y="662" width="186" height="186" rx="28"/>
+	</g>
+	<g fill="#1a1206" fill-opacity=".2">
+		<rect x="176" y="419" width="186" height="186" rx="28"/>
+		<rect x="662" y="419" width="186" height="186" rx="28"/>
+		<rect x="176" y="662" width="186" height="186" rx="28"/>
+		<rect x="662" y="662" width="186" height="186" rx="28"/>
+	</g>
 </svg>

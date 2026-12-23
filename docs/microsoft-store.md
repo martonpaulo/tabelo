@@ -161,7 +161,8 @@ Works offline, with no account
 
 `pnpm -C apps/web store-screenshots` draws the screenshots again from the built app, in headless
 Chromium, with the synthetic people of `apps/web/src/core/sample-data.ts`. Run it after a visible
-change and look at every file before committing it. The same files are in the web app manifest, so
+change and look at every file before committing it. Draw them on Linux: on a Mac the menu names the
+shortcuts with Apple's key symbols, which a Windows listing must not show (#632). The same files are in the web app manifest, so
 the browser's install dialog shows them too.
 
 Desktop screenshots are PNG files of at least 1366x768, up to 10, with a caption of up to 200
