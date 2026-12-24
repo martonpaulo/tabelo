@@ -1,0 +1,4 @@
+{
+	"why": "scrollbar-gutter is off because the editor fills the window and the page itself never scrolls (apps/web/src/index.css, html and body); only its panels do.",
+	"rules": { "loose-color": "off", "scrollbar-gutter": "off" }
+}
