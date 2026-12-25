@@ -222,6 +222,14 @@ describe("draft size limits", () => {
 
 	const sources = listViews().filter(canParse);
 
+	// Each case parses the format at the limit and one step past it, four full
+	// reads; for HTML each is a happy-dom parse. Measured on 2026-12-25 (#633):
+	// HTML, the slowest, took 0.31 s alone and 0.88 s beside the whole unit
+	// suite on a computer with every processor busy, and once passed Vitest's
+	// default 5 s on a loaded computer. This group alone gets the property
+	// project's budget; the assertions, not the clock, catch a broken limit.
+	const LIMIT_CASE_TIMEOUT_MS = 15_000;
+
 	it.each(sources.map((view) => [view.id, view] as const))(
 		"%s accepts the limits and holds a draft one step past them",
 		(_, view) => {
@@ -269,6 +277,7 @@ describe("draft size limits", () => {
 				},
 			]);
 		},
+		LIMIT_CASE_TIMEOUT_MS,
 	);
 
 	// The widest row is the column count, read before any row is padded, so

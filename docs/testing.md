@@ -165,6 +165,13 @@ timeout. The separate budget covers the observed 7.747-second property under
 host contention without weakening its generated cases or delaying every
 ordinary unit failure.
 
+One group in the `unit` project has its own 15-second budget: the draft size
+limit cases in `sync/draft.test.ts`, which read every text format at the table
+limit and one step past it. HTML, the slowest, measured 0.31 seconds alone and
+0.88 seconds beside the whole unit suite with every processor busy, and once
+passed five seconds on a loaded computer (#633). A test gets a budget of its
+own only with such a measurement, never the whole project.
+
 Property checks that are cheap enough to live in an ordinary test file stay in
 the unit project. Move a file to the property project only when it represents a
 broad invariant and measurements justify the larger budget.
