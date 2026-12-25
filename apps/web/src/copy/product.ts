@@ -12,7 +12,7 @@ const repositoryUrl = "https://github.com/martonpaulo/tabelo";
 const reportBugLabel = "Report a bug";
 const eraseEverythingLabel = "Erase everything";
 
-// The public privacy page at `/privacy` (#628), built into its own HTML file
+// The public privacy page at `/privacy/` (#628, #618), built into its own HTML file
 // at build time. Every sentence describes what the code does today: storage
 // is `persistence/` and `preferences/`, the only socket is `agent/`, the
 // cache is the service worker's precache, and `scripts/conventions.py`
@@ -20,7 +20,7 @@ const eraseEverythingLabel = "Erase everything";
 // this text in the same commit.
 const privacy = {
 	title: "Privacy",
-	documentTitle: "Privacy · Tabelo",
+	documentTitle: "Privacy | Tabelo",
 	description:
 		"What Tabelo stores, where it keeps it, and what goes over the network",
 	intro:
@@ -105,10 +105,10 @@ export const product = {
 	repositoryUrl,
 	creditLabel: "Made by",
 	sourceLabel: "View source on GitHub",
-	// The shared title pattern of the owner's sites (#373): ` · ` between parts,
+	// The shared title pattern of the owner's sites (#373, #618): ` | ` between parts,
 	// the product first on its home page, and no owner name on a product site.
 	// After the name comes the search phrase people type (#377).
-	documentTitle: "Tabelo · Table editor for Markdown, CSV, JSON and more",
+	documentTitle: "Tabelo | Table editor for Markdown, CSV, JSON and more",
 	// No closing period: the static intro appends its own sentence end.
 	description:
 		"Edit one table as a visual grid or as Markdown, CSV, TSV, HTML, Jira, JSON or Records, every view kept in sync, entirely in your browser",
@@ -125,6 +125,11 @@ export const product = {
 		tableLibrary: "Every table stays in this browser, listed in the app menu",
 	},
 	privacyLabel: "Privacy",
+	// What `/.well-known/security.txt` names (RFC 9116, #618): the owner's
+	// public address for this source, and the policy GitHub shows from
+	// SECURITY.md.
+	securityContact: "mailto:info+tabelo@martonpaulo.com",
+	securityPolicyUrl: `${repositoryUrl}/security/policy`,
 	reportBugLabel,
 	eraseEverythingLabel,
 	privacy,
@@ -132,5 +137,5 @@ export const product = {
 
 export const DEFAULT_TABLE_NAME = "Untitled table";
 export function tableDocumentTitle(tableName: string): string {
-	return `${tableName} · ${product.name}`;
+	return `${tableName} | ${product.name}`;
 }

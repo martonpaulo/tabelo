@@ -1,6 +1,18 @@
 {
 	"$schema": "https://raw.githubusercontent.com/martonpaulo/workbench/main/skills/bench-setup/assets/product.schema.json",
 	"id": "tabelo",
+	"form": "public-site",
+	"address": "table.martonpaulo.com",
+	"paths": [
+		"/",
+		"/privacy/",
+		"/404.html",
+		"/robots.txt",
+		"/sitemap.xml",
+		"/.well-known/security.txt",
+		"/manifest.webmanifest",
+		"/build.txt"
+	],
 	"model": "browser",
 	"colors": {
 		"action": {

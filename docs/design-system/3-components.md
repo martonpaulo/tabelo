@@ -506,7 +506,7 @@ helper size and are each at least 1.5rem tall, the WCAG 2.5.8 target minimum,
 through vertical padding rather than larger text, with no gap between the lines
 (owner, 2026-09-19; privacy line on #628).
 
-The privacy page at `/privacy` (#628) is a static document, not part of the
+The privacy page at `/privacy/` (#628, #618) is a static document, not part of the
 application: it reuses the static introduction's column, type and link style
 (`max-w-xl`, `text-sm` muted body, `text-foreground` headings and underlined
 links), loads no script, and keeps the shell's stylesheet, so it wears the one

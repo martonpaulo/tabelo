@@ -39,10 +39,11 @@ export function createStaticIntro(basePath: string): string {
 	].join("");
 }
 
-// Where the privacy page is served: `privacy.html` beside the shell, which
-// GitHub Pages and Vite both answer for the path without its extension.
+// Where the privacy page is served: `privacy/index.html` beside the shell, at
+// the shared site path `/privacy/` (#618), which GitHub Pages and Vite both
+// answer, and which the address without its slash redirects to.
 export function privacyPagePath(basePath: string): string {
-	return `${basePath}privacy`;
+	return `${basePath}privacy/`;
 }
 
 // The body of the public privacy page (#628), in the static introduction's
@@ -218,4 +219,34 @@ export function createNotFoundPage(indexHtml: string): string {
 		.replace(CANONICAL_LINK, "")
 		.replace(OG_URL_META, "")
 		.replace("</head>", '<meta name="robots" content="noindex" /></head>');
+}
+
+// `/build.txt` (#618): the full commit the deploy built, one line, which the
+// deploy's last step reads back from the live site (url-standard E3).
+export function createBuildFile(buildSha: string): string {
+	if (!/^[0-9a-f]{40}$/.test(buildSha))
+		throw new Error(`BUILD_SHA is not a full commit SHA: ${buildSha}`);
+	return `${buildSha}\n`;
+}
+
+// RFC 9116 asks for an expiry less than a year ahead; every deploy writes a
+// new one, so the file stays current while the site is maintained.
+const SECURITY_TXT_LIFETIME_DAYS = 364;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+// `/.well-known/security.txt` (#618, RFC 9116): where to report a
+// vulnerability, until when this file holds, and the policy.
+export function createSecurityTxt(builtAt: Date, siteOrigin?: string): string {
+	const expires = new Date(
+		builtAt.getTime() + SECURITY_TXT_LIFETIME_DAYS * DAY_MS,
+	);
+	const lines = [
+		`Contact: ${product.securityContact}`,
+		`Expires: ${expires.toISOString().replace(/\.\d{3}Z$/, "Z")}`,
+		`Policy: ${product.securityPolicyUrl}`,
+		"Preferred-Languages: en",
+	];
+	if (siteOrigin)
+		lines.push(`Canonical: ${siteOrigin}/.well-known/security.txt`);
+	return `${lines.join("\n")}\n`;
 }

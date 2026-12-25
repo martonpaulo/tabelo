@@ -6,9 +6,11 @@ import { precacheGlobIgnores, precacheGlobPatterns } from "./pwa-precache";
 import { product } from "./src/copy/product";
 import { THEME_COLOR } from "./src/preferences/contract";
 import {
+	createBuildFile,
 	createNotFoundPage,
 	createPrivacyDocument,
 	createProductMetadata,
+	createSecurityTxt,
 	createStaticIntro,
 } from "./src/product-metadata";
 import { createWebManifest } from "./src/web-manifest";
@@ -201,7 +203,7 @@ export default defineConfig({
 		},
 		{
 			// The public privacy page (#628): a static document with no script,
-			// which Pages and the preview server answer at `/privacy`. Built from
+			// which Pages and the preview server answer at `/privacy/` (#618). Built from
 			// the finished index.html for the same reason as 404.html, so it
 			// shares the shell's stylesheet, policy and icons. It is a second
 			// file, not a route: see docs/adr/0007.
@@ -211,11 +213,33 @@ export default defineConfig({
 			generateBundle(_options, bundle) {
 				const index = bundle["index.html"];
 				if (index?.type !== "asset")
-					throw new Error("the build emitted no index.html for privacy.html");
+					throw new Error(
+						"the build emitted no index.html for the privacy page",
+					);
 				this.emitFile({
 					type: "asset",
-					fileName: "privacy.html",
+					fileName: "privacy/index.html",
 					source: createPrivacyDocument(String(index.source), base),
+				});
+			},
+		},
+		{
+			// The shared site files (#618): `/build.txt` when the deploy names its
+			// commit, and `/.well-known/security.txt` on every build.
+			name: "tabelo-site-files",
+			apply: "build",
+			generateBundle() {
+				const sha = process.env.BUILD_SHA;
+				if (sha)
+					this.emitFile({
+						type: "asset",
+						fileName: "build.txt",
+						source: createBuildFile(sha),
+					});
+				this.emitFile({
+					type: "asset",
+					fileName: ".well-known/security.txt",
+					source: createSecurityTxt(new Date(), process.env.SITE_ORIGIN),
 				});
 			},
 		},

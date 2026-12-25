@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { product } from "./copy/product";
 import {
+	createBuildFile,
 	createNotFoundPage,
 	createPrivacyDocument,
 	createProductMetadata,
+	createSecurityTxt,
 	createStaticIntro,
 	privacyPagePath,
 } from "./product-metadata";
@@ -155,8 +157,8 @@ describe("createStaticIntro", () => {
 	});
 
 	it("links the privacy page under the base the build is made for", () => {
-		expect(createStaticIntro("/")).toContain('href="/privacy"');
-		expect(createStaticIntro("/tabelo/")).toContain('href="/tabelo/privacy"');
+		expect(createStaticIntro("/")).toContain('href="/privacy/"');
+		expect(createStaticIntro("/tabelo/")).toContain('href="/tabelo/privacy/"');
 	});
 });
 
@@ -214,7 +216,7 @@ describe("createPrivacyDocument", () => {
 		expect(createPrivacyDocument(built, "/tabelo/")).toContain(
 			'href="/tabelo/"',
 		);
-		expect(privacyPagePath("/tabelo/")).toBe("/tabelo/privacy");
+		expect(privacyPagePath("/tabelo/")).toBe("/tabelo/privacy/");
 	});
 
 	it("refuses a shell with no stylesheet to share", () => {
@@ -227,6 +229,50 @@ describe("createPrivacyDocument", () => {
 		const body = createPrivacyDocument(built, "/").split("<body>")[1] ?? "";
 		expect(body).not.toMatch(
 			/<(?!\/?(?:main|section|h1|h2|ul|li|p|a|body|html)\b)/,
+		);
+	});
+});
+
+// #618: the shared site files.
+describe("createBuildFile", () => {
+	it("writes the full commit on one line", () => {
+		const sha = "0123456789abcdef0123456789abcdef01234567";
+		expect(createBuildFile(sha)).toBe(`${sha}\n`);
+	});
+
+	it("refuses a value that is not a full commit", () => {
+		expect(() => createBuildFile("0123456")).toThrow();
+		expect(() => createBuildFile("main")).toThrow();
+	});
+});
+
+describe("createSecurityTxt", () => {
+	const builtAt = new Date("2026-12-25T12:00:00Z");
+	const fields = (text: string) =>
+		new Map(
+			text
+				.trim()
+				.split("\n")
+				.map((line) => line.split(": ") as [string, string]),
+		);
+
+	it("names a contact, a policy and an expiry under a year ahead", () => {
+		const text = fields(createSecurityTxt(builtAt));
+		expect(text.get("Contact")).toMatch(/^(mailto:|https:\/\/)/);
+		expect(text.get("Policy")).toMatch(/^https:\/\//);
+		const expires = Date.parse(text.get("Expires") ?? "");
+		expect(expires).toBeGreaterThan(builtAt.getTime());
+		const oneYear = new Date("2027-12-25T12:00:00Z").getTime();
+		expect(expires).toBeLessThan(oneYear);
+		expect(text.has("Canonical")).toBe(false);
+	});
+
+	it("names its canonical address when the build knows its origin", () => {
+		const text = fields(
+			createSecurityTxt(builtAt, "https://table.martonpaulo.com"),
+		);
+		expect(text.get("Canonical")).toBe(
+			"https://table.martonpaulo.com/.well-known/security.txt",
 		);
 	});
 });

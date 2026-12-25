@@ -85,7 +85,8 @@ Adding a router back is now a decision rather than a default, and
 `AGENTS.md` asks for the second page it would serve to be named first.
 
 The public privacy page (#628) is not that second page. It is a static
-`privacy.html` that the build writes beside `404.html` from the finished
+`privacy/index.html` that the build writes beside `404.html` from the finished
 shell, with no script, so GitHub Pages and the preview server answer
-`/privacy` with the file and the application never sees the path. Every other
+`/privacy/` with the file and the application never sees the path (the shared
+site path, #618). Every other
 deep path still reaches the application and is normalized as above.

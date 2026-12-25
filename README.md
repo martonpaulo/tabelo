@@ -296,7 +296,7 @@ holds the working agreements.
 
 Editing never sends your data anywhere. There is no backend, no account, and no
 telemetry of any kind. Your tables live in `localStorage` on your machine. The
-[privacy page](https://table.martonpaulo.com/privacy) says what is stored, and
+[privacy page](https://table.martonpaulo.com/privacy/) says what is stored, and
 what goes over the network.
 Clear your browser storage and they are gone: there is no copy anywhere else,
 including with us.

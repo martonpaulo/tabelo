@@ -190,7 +190,7 @@ No poster art, box art, trailer or hero image is needed for an app that is not a
 | :--- | :--- | :--- |
 | Category | **Productivity** | Microsoft's description: apps that help complete a task more efficiently, such as data viewing and sorting ([categories](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/categories-and-subcategories)). |
 | Secondary category | **Developer tools**, subcategory **Utilities** | Optional. The main users keep tables in READMEs, docs and tickets (`docs/product.md`). |
-| Privacy policy URL | `https://table.martonpaulo.com/privacy` | See [privacy answers](#privacy-answers). |
+| Privacy policy URL | `https://table.martonpaulo.com/privacy/` | See [privacy answers](#privacy-answers). |
 | Website | `https://table.martonpaulo.com/` | Must be a page on your own site ([support info](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/support-info)). |
 | Support contact info | `https://github.com/martonpaulo/tabelo/issues` | A URL or an email address; required only on Xbox (same page). |
 | Phone and address | Leave empty. | Optional for individual developers (same page). |
@@ -315,7 +315,7 @@ public. Note the Windows version, the Edge version and the date. Every row is a 
 - [ ] **Identity.** If Tabelo was installed from Edge before, write down whether Windows shows one
   Tabelo or two, and whether the tables in the installed app are the ones in Edge. Neither is stated
   on Microsoft's pages.
-- [ ] **Privacy page.** Open `https://table.martonpaulo.com/privacy` with no connection, after one
+- [ ] **Privacy page.** Open `https://table.martonpaulo.com/privacy/` with no connection, after one
   visit with one: it opens.
 
 ## What the sources state

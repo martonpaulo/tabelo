@@ -4,7 +4,7 @@ import { product } from "@/copy/product";
 import { expect, test } from "./fixtures";
 import { TabeloPage } from "./helpers";
 
-// #628: the public privacy page is a document of its own at `/privacy`, not a
+// #628: the public privacy page is a document of its own at `/privacy/`, not a
 // path the application normalizes away, and it opens without a connection.
 
 function privacyHeading(page: Page) {
@@ -17,15 +17,15 @@ test("the privacy page is a static document that links back", async ({
 	baseURL,
 }) => {
 	const base = new URL(baseURL ?? "").pathname;
-	const response = await request.get(`${base}privacy`);
+	const response = await request.get(`${base}privacy/`);
 	expect(response.status()).toBe(200);
 	expect(response.headers()["content-type"]).toContain("text/html");
 	expect(await response.text()).not.toContain("<script");
 
-	await page.goto(`${base}privacy`);
+	await page.goto(`${base}privacy/`);
 	await expect(privacyHeading(page)).toBeVisible();
 	// The application would have replaced a deep path with its own.
-	expect(new URL(page.url()).pathname).toBe(`${base}privacy`);
+	expect(new URL(page.url()).pathname).toBe(`${base}privacy/`);
 	await page.getByRole("link", { name: product.privacy.back }).click();
 	await expect(page).toHaveURL(new URL(base, baseURL).href);
 });
@@ -34,7 +34,7 @@ test("the welcome surface and the app menu link the privacy page", async ({
 	page,
 	baseURL,
 }) => {
-	const privacy = `${new URL(baseURL ?? "").pathname}privacy`;
+	const privacy = `${new URL(baseURL ?? "").pathname}privacy/`;
 	await page.goto("/");
 	const welcome = page.getByRole("region", { name: copy.empty.title });
 	await expect(
@@ -70,7 +70,7 @@ test("the privacy page and the application open offline", async ({
 		.toBe(true);
 
 	await context.setOffline(true);
-	await page.goto(`${base}privacy`);
+	await page.goto(`${base}privacy/`);
 	await expect(privacyHeading(page)).toBeVisible();
 	await page.goto(base);
 	await expect(

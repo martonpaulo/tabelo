@@ -200,7 +200,7 @@ reversible implementation choice does not belong here.
 | Palette | One unconditional dark palette; no theme preference | ADR 0010 | #289 |
 | Microsoft Store | A listing of the same site, packaged from it, free and public; the website stays the main way to use Tabelo; no store-only feature; the local agent connector is not submitted to any store | `docs/microsoft-store.md` | #628; owner, 2026-12-23 |
 | Browser-platform alternatives | Every current constraint kept after the platform review; each open question stays with its own issue (#442 to #447); no API is adopted because it exists | this document | #448 |
-| Page titles | `Tabelo · Table editor for Markdown, CSV, JSON and more` on the shell, `{table name} · Tabelo` once a table is open; no not-found title, because every deeper path is the app, normalized to `/` | `AGENTS.md` identity, `copy/product.ts` | #373 |
+| Page titles | `Tabelo \| Table editor for Markdown, CSV, JSON and more` on the shell, `{table name} \| Tabelo` once a table is open; no not-found title, because every deeper path is the app, normalized to `/` | `AGENTS.md` identity, `copy/product.ts` | #373, #618 |
 | Grid wrapping | Per column, opt-in, off by default; one pane command wraps all columns | design system §9 | #41, #360 |
 | Source wrapping | Off by default; a global default in Settings that each pane may override | design system §2 | #95, #276 |
 | Source display defaults | Wrapping, spaces, tabs, empty values, line breaks, and column alignment each have a global default in Settings, all off except line breaks and alignment; a pane's override, set in its Display dialog, wins where set and is stored as a choice, never as the resolved value | design system §2, §3 | #55, #276, #396, owner, 2026-09-19 |
@@ -228,7 +228,7 @@ reversible implementation choice does not belong here.
 | :--- | :--- | :--- | :--- |
 | Header import | Read an explicit format header; otherwise ask rather than guess | `AGENTS.md` domain rules | #23 |
 | Source reconciliation pairing | A source edit that inserts or deletes a row or a column pairs the others by content, so types, alignment, expected type and identity never move to a neighbour; an edit in place pairs by index | ADR 0008 | #546 |
-| Table name | Renamed from the App Menu, outside undo; the browser title is `Table name · Tabelo`; a file import names a table still carrying a default name after the file, once, never from its content | design system §3 | #82, #469 |
+| Table name | Renamed from the App Menu, outside undo; the browser title is `Table name \| Tabelo`; a file import names a table still carrying a default name after the file, once, never from its content | design system §3 | #82, #469 |
 | Column width owner | A workspace preference keyed by column id | `CONTEXT.md` | #137 |
 | Column and row size | A column width can be typed exactly or reset to the default; rows have no height setting and follow their text | design system §9 | #370 |
 | Column width commands | Pointer resize, Fit column to content, Fit columns to content for every column at once, and a keyboard resize | design system §9 | #81, #467 |
