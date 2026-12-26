@@ -134,6 +134,7 @@ jobs:
         if: ${{ steps.site.outputs.affects_site == 'true' }}
         with:
           path: apps/web/dist
+          include-hidden-files: true
 
   deploy:
     name: Deploy to GitHub Pages
@@ -175,5 +176,5 @@ jobs:
           SITE: ${{ steps.deployment.outputs.page_url }}
           SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
         run: |
-          python3 scripts/live_build_check.py "$SITE" "$SHA"
+          python3 scripts/live_build_check.py "${SITE%/}/build.txt" "$SHA"
           curl --fail --silent --show-error --retry 5 --retry-all-errors --retry-delay 15 --output /dev/null "${SITE%/}/sw.js"
