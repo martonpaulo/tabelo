@@ -81,6 +81,7 @@ describes the migration and its downstream effects.
 - Commit subject: a commit made for an issue ends with `(#<issue number>)`, for
   example `feat: add the export button (#54)`. It is the issue number, never
   the pull request's, and a commit belonging to no issue carries no suffix
+- Rule questions: on
 - Merge policy: **merge commit**, `gh pr merge <number> --merge
   --delete-branch`, so every branch commit reaches `main`. Squash was the
   policy until 2026-09-17, when the owner restored the preference for keeping
