@@ -57,5 +57,33 @@
 		{
 			"label": "deploy"
 		}
+	],
+	"frozen": [
+		{
+			"what": "storage keys",
+			"value": "tabelo.",
+			"files": [
+				"apps/web/src/persistence/schema.ts",
+				"apps/web/src/persistence/erase.ts",
+				"apps/web/src/preferences/contract.ts",
+				"apps/web/src/agent/connection.ts"
+			],
+			"state": "kept",
+			"reason": "People's tables and preferences sit under these keys in their browsers"
+		},
+		{
+			"what": "clipboard marker",
+			"value": "<!--tabelo:",
+			"files": ["apps/web/src/clipboard/payload.ts"],
+			"state": "kept",
+			"reason": "Tables copied into other apps carry this marker, and a paste reads them back by it"
+		},
+		{
+			"what": "public address",
+			"value": "table.martonpaulo.com",
+			"files": ["apps/web/public/CNAME"],
+			"state": "kept",
+			"reason": "Each person's saved tables belong to this origin, and links people shared point to it"
+		}
 	]
 }
