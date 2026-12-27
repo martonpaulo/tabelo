@@ -159,6 +159,9 @@ jobs:
       - name: Unit tests
         run: pnpm test
 
+      - name: Check the README header
+        run: python3 scripts/header_check.py
+
   # Browser coverage now waits for lint, types, and unit tests. That costs a
   # minute of latency and buys back every browser runner on a commit that was
   # already broken before any browser started.
