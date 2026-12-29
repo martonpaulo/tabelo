@@ -2,15 +2,15 @@
 
 Everything the owner needs to publish Tabelo in the Microsoft Store
 ([#628](https://github.com/martonpaulo/tabelo/issues/628)). Nothing is submitted yet. Only the owner
-opens the account, accepts its terms, reserves the name, builds the package and submits. The store
-package is the same website: there is no second codebase and no store-only feature, and the local
-agent connector is not submitted to any store (owner, 2026-12-23). Microsoft's pages were read on
-2026-12-23.
+reserves the name, builds the package and submits. The store package is the same website: there is no
+second codebase and no store-only feature, and the local agent connector is not submitted to any store
+(owner, 2026-12-23). Microsoft's pages were read on 2026-12-23.
 
 ## Contents
 
 - [Before you start](#before-you-start)
 - [Your steps](#your-steps)
+- [If the name is refused](#if-the-name-is-refused)
 - [Package values](#package-values)
 - [Store listing texts](#store-listing-texts)
 - [Images](#images)
@@ -32,16 +32,20 @@ agent connector is not submitted to any store (owner, 2026-12-23). Microsoft's p
   ([Edge: publish a PWA](https://learn.microsoft.com/en-us/microsoft-edge/progressive-web-apps/how-to/microsoft-store)).
   An individual account suits a hobby or personal project, and the current onboarding charges no
   registration fee ([Get started](https://learn.microsoft.com/en-us/windows/apps/publish/get-started)).
-- **The name.** `Tabelo` is not reserved yet. A name can be taken by a reservation that is not visible
-  in the Store ([Reserve your app name](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/reserve-your-apps-name)).
-- **A Windows computer** for the check of the installed package. Which computer or virtual machine is
-  not decided yet.
+- **The name: waiting for Microsoft.** Partner Center refuses to reserve `Tabelo`: it says that the
+  name is not available. The Store does not show who holds it, since a reservation can be invisible
+  there ([Reserve your app name](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/reserve-your-apps-name)).
+  The owner opened a support case on 2026-12-24, with no answer on 2026-12-29. The package, its check
+  and the submission wait for the name; [If the name is refused](#if-the-name-is-refused) says what
+  another name changes.
+- **The Windows computer.** The owner's Windows 11 virtual machine, which has Edge and accepts a test
+  install. No other Windows computer is needed.
 
 ## Your steps
 
 Each step takes less than two minutes, except the package check on Windows.
 
-1. Open [storedeveloper.microsoft.com](https://storedeveloper.microsoft.com), select **Get started for
+1. **Done on 2026-12-23: the individual account is verified.** Open [storedeveloper.microsoft.com](https://storedeveloper.microsoft.com), select **Get started for
    free**, then **Individual developer**, sign in with your personal Microsoft account, pass the identity
    check (an official document and a selfie) and accept the agreement. Start only from this address:
    other paths lead to the older registration. Afterwards,
@@ -71,6 +75,20 @@ Each step takes less than two minutes, except the package check on Windows.
 15. Once it is public, add the store link to the README and the site (issue criterion 7). That is
     its own change.
 
+## If the name is refused
+
+The owner chooses another name, unique in the Store and with no marketing words
+([Store Policies 10.1.1](https://learn.microsoft.com/en-us/windows/apps/publish/store-policies)).
+Recommended: use it for the Store product only, and keep `Tabelo` for the site, its address, its
+manifest and the repository. These places take the reserved name:
+
+1. Step 2, the name that Partner Center reserves.
+2. Step 5, the app name that PWABuilder puts in the package.
+3. The first sentence of the [description](#description), which then says that the app is Tabelo, so that
+   a person who installs it recognizes the name on its first screen.
+
+Nothing else in this file depends on the name.
+
 ## Package values
 
 Partner Center shows them under **Product management** > **Product identity** after the name is
@@ -84,9 +102,10 @@ secret, but they are filled in only once the name is reserved.
 | Publisher display name | Windows package options | `<blank: fill in from Partner Center>` |
 
 PWABuilder also asks for a package version. Tabelo has no product version, so this number is only the
-package's: start at `1.0.0` and raise it only when a new package is needed, which is when the
-manifest's name, icons or handlers change. PWABuilder's rules: three parts, not starting with zero,
-and the classic package one step lower
+package's: start at `1.0.1`, with `1.0.0` for the classic package, and raise it only when a new
+package is needed, which is when the manifest's name, icons or handlers change. PWABuilder's rules:
+three parts, not starting with zero, and a classic package lower than the modern one. So `1.0.0` cannot
+be the modern version: the classic one would start with zero
 ([classic package](https://github.com/pwa-builder/pwabuilder-windows-chromium-docs/blob/master/classic-package.md)).
 The number is never shown in the product.
 
@@ -336,8 +355,8 @@ public. Note the Windows version, the Edge version and the date. Every row is a 
 
 ## Review risks
 
-1. **The name.** `Tabelo` may already be reserved by someone else. Then a second name is needed, and
-   the package and listing must use the one reserved.
+1. **The name.** Partner Center says that `Tabelo` is not available. See
+   [If the name is refused](#if-the-name-is-refused).
 2. **The privacy answer.** "No" with a policy URL is allowed, but Microsoft may still require one; the
    recommended "Yes" avoids that question.
 3. **Dark screenshots.** Microsoft advises against very dark images because text may lie over the
