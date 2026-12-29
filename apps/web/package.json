@@ -28,7 +28,7 @@
 		"@codemirror/legacy-modes": "^6.5.5",
 		"@codemirror/search": "^6.7.3",
 		"@codemirror/state": "^6.7.6",
-		"@codemirror/view": "^6.44.3",
+		"@codemirror/view": "^6.44.5",
 		"@fontsource-variable/figtree": "^5.3.1",
 		"@lezer/highlight": "^1.2.5",
 		"@tabelo/ui": "workspace:*",
@@ -39,7 +39,7 @@
 		"react-dom": "catalog:",
 		"string-width": "9.0.0",
 		"zod": "catalog:",
-		"zustand": "^5.1.0",
+		"zustand": "^5.1.1",
 		"@tabelo/agent-protocol": "workspace:*"
 	},
 	"devDependencies": {
