@@ -1,8 +1,21 @@
-import { defineConfig, devices } from "@playwright/test";
+import { existsSync } from "node:fs";
+import { chromium, defineConfig, devices } from "@playwright/test";
 import { e2eWorkers } from "./e2e-workers";
+import { testBrowser } from "./test-browser";
 import { previewServerPort } from "./worktree-ports";
 
 const serverUrl = `http://127.0.0.1:${previewServerPort}`;
+
+// A machine that cannot download Playwright's own Chromium build, such as a
+// cloud session whose network blocks the download host, points
+// TABELO_E2E_CHROMIUM at a Chromium it already has (docs/testing.md).
+const program = process.env.TABELO_E2E_CHROMIUM ?? chromium.executablePath();
+
+// How the suite starts `program`; `software` keeps a committed picture the same
+// on every computer. CI installs the headless shell alone, which Playwright
+// finds by itself when no path is given.
+export const launchOptions = ({ software = false } = {}) =>
+	existsSync(program) ? testBrowser(program, { software }) : {};
 
 export default defineConfig({
 	testDir: "./e2e",
@@ -31,16 +44,7 @@ export default defineConfig({
 			name: "chromium",
 			use: {
 				...devices["Desktop Chrome"],
-				// A machine that cannot download Playwright's own Chromium build,
-				// such as a cloud session whose network blocks the download host,
-				// points this at a Chromium it already has (docs/testing.md).
-				...(process.env.TABELO_E2E_CHROMIUM
-					? {
-							launchOptions: {
-								executablePath: process.env.TABELO_E2E_CHROMIUM,
-							},
-						}
-					: {}),
+				launchOptions: launchOptions(),
 			},
 		},
 	],

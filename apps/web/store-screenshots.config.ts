@@ -1,5 +1,5 @@
 import { defineConfig } from "@playwright/test";
-import suite from "./playwright.config";
+import suite, { launchOptions } from "./playwright.config";
 import { SCREENSHOT_HEIGHT, SCREENSHOT_WIDTH } from "./src/web-manifest";
 
 // Draws the pictures the web app manifest and the Microsoft Store listing use
@@ -24,6 +24,7 @@ export default defineConfig({
 			name: "store-screenshots",
 			use: {
 				...chromium,
+				launchOptions: launchOptions({ software: true }),
 				// 1280x720 laid out at 1.5x is a 1920x1080 picture: the text is the
 				// size a person reads, and the file meets the store's minimum.
 				viewport: {
